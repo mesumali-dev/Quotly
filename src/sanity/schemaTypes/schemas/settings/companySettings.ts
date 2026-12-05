@@ -57,7 +57,7 @@ export const companySettings = defineType({
           { title: "PKR (Pakistani Rupee)", value: "PKR" },
         ],
       },
-      initialValue: "AED",
+      initialValue: "PKR",
     }),
   ],
 });

@@ -17,15 +17,15 @@ import "./globals.css";
 import Providers from "./Providers";
 
 export const metadata: Metadata = {
-  title: "AL Jabal Technical Services | Portal",
-  description: "AL Jabal Technical Services portal. Manage quotations, invoices, payment slips, and client activity.",
+  title: "Quotly | AI Invoice Management System",
+  description: "Quotly is an AI-based invoice management system. Manage quotations, invoices, payment slips, and client activity.",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.svg?v=2", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
     ],
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    shortcut: "/favicon.ico?v=2",
+    apple: "/apple-touch-icon.png?v=2",
   },
 };
 

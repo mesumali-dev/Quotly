@@ -22,26 +22,26 @@ export default function ManageSlipsLoading() {
       <div className="flex-1 w-full flex flex-col">
         <div className="relative space-y-6">
           {/* Filter Bar */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm px-4 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] px-4 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div className="w-36 h-4 rounded bg-slate-100 animate-pulse" />
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2">
                 <div className="w-10 h-3 rounded bg-slate-100 animate-pulse" />
-                <div className="w-[115px] sm:w-32 h-9 rounded bg-slate-100 animate-pulse" />
+                <div className="w-28.75 sm:w-32 h-9 rounded bg-slate-100 animate-pulse" />
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-10 h-3 rounded bg-slate-100 animate-pulse" />
-                <div className="w-[115px] sm:w-32 h-9 rounded bg-slate-100 animate-pulse" />
+                <div className="w-28.75 sm:w-32 h-9 rounded bg-slate-100 animate-pulse" />
               </div>
-              <div className="w-24 h-9 rounded bg-primary/15 animate-pulse" />
+              <div className="w-24 h-9 rounded bg-[#F95F07]/15 animate-pulse" />
             </div>
           </div>
 
           {/* Table Card */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm overflow-hidden pt-4">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden pt-4">
             {/* Desktop View */}
             <div className="hidden md:block w-full overflow-x-auto">
-              <div className="min-w-[800px] w-full">
+              <div className="min-w-200 w-full">
                 {/* Head */}
                 <div className="grid grid-cols-8 gap-4 px-4 pt-4 pb-3 bg-gray-50/50 border-t border-b border-gray-100">
                   {["w-6", "w-24", "w-14", "w-24", "w-20", "w-16", "w-16", "w-16"].map((w, i) => (
@@ -50,7 +50,7 @@ export default function ManageSlipsLoading() {
                 </div>
                 {/* Rows */}
                 {Array.from({ length: 8 }).map((_, i) => (
-                  <div key={i} className="grid grid-cols-8 gap-4 px-4 py-[14px] border-b border-gray-100 last:border-0">
+                  <div key={i} className="grid grid-cols-8 gap-4 px-4 py-3.5 border-b border-gray-100 last:border-0">
                     <div className="w-6 h-3 rounded bg-slate-100 animate-pulse" />
                     <div className="w-24 h-3 rounded bg-slate-100 animate-pulse" />
                     <div className="w-14 h-4 rounded bg-slate-100 animate-pulse" />

@@ -107,7 +107,7 @@ export async function createQuotation(payload: QuotationPayload): Promise<Quotat
       _type: "addQuotation" as const,
       quotationHeading: payload.quotationHeading,
       quotationNumber: payload.quotationNumber,
-      currency: payload.currency || "AED",
+      currency: payload.currency || "PKR",
       issueDate: payload.issueDate,
       validTill: payload.validTill,
       client: buildClient(payload.client),
@@ -131,7 +131,7 @@ export async function updateQuotation(id: string, payload: QuotationPayload): Pr
     const doc = {
       quotationHeading: payload.quotationHeading,
       quotationNumber: payload.quotationNumber,
-      currency: payload.currency || "AED",
+      currency: payload.currency || "PKR",
       issueDate: payload.issueDate,
       validTill: payload.validTill,
       client: buildClient(payload.client),
@@ -193,7 +193,7 @@ export async function convertQuotationToInvoice(quotationId: string): Promise<Co
       totals: quotation.totals,
       vat: quotation.vat,
       tax: quotation.tax,
-      currency: quotation.currency || "AED",
+      currency: quotation.currency || "PKR",
       issueDate: quotation.issueDate,
       validTill: quotation.validTill,
     })) as InvoiceTypes;

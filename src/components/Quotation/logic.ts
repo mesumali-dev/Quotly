@@ -275,7 +275,7 @@ interface UseQuotationFormOptions {
 export function useQuotationForm({ initial, nextQuotationNumber, defaultTaxPercentage, defaultVatPercentage, defaultCurrency }: UseQuotationFormOptions = {}) {
   const [quotationHeading, setQuotationHeading] = useState(initial?.quotationHeading ?? "");
   const [quotationNumber, setQuotationNumber] = useState(initial?.quotationNumber ?? nextQuotationNumber ?? "QUO-0001");
-  const [currency, setCurrency] = useState<"AED" | "PKR">(initial?.currency ?? defaultCurrency ?? "AED");
+  const [currency, setCurrency] = useState<"AED" | "PKR">(initial?.currency ?? defaultCurrency ?? "PKR");
   const [issueDate, setIssueDate] = useState(initial?.issueDate ?? todayISO());
   const [validTill, setValidTill] = useState(initial?.validTill ?? todayISO());
 
@@ -341,7 +341,7 @@ export function useQuotationForm({ initial, nextQuotationNumber, defaultTaxPerce
 
   const resetForm = useCallback(() => {
     setQuotationHeading("");
-    setCurrency(defaultCurrency ?? "AED");
+    setCurrency(defaultCurrency ?? "PKR");
     setIssueDate(todayISO());
     setValidTill(todayISO());
     setClientName("");

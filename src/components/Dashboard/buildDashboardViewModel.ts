@@ -82,7 +82,7 @@ function buildRecentActivities(raw: DashboardRawData): RecentActivity[] {
       ref: inv.invoiceNumber || "N/A",
       clientName: inv.client?.name || "N/A",
       amount: inv.totals?.grandTotal,
-      currency: inv.currency || "AED",
+      currency: inv.currency || "PKR",
       date: inv.issueDate || "",
     });
   });
@@ -94,7 +94,7 @@ function buildRecentActivities(raw: DashboardRawData): RecentActivity[] {
       ref: slip.slipNumber || "N/A",
       clientName: slip.payerName || "N/A",
       amount: slip.totalReceived,
-      currency: "AED",
+      currency: "PKR",
       date: slip.paymentDate || "",
     });
   });
@@ -106,7 +106,7 @@ function buildRecentActivities(raw: DashboardRawData): RecentActivity[] {
       ref: q.quotationNumber || "N/A",
       clientName: q.client?.name || "N/A",
       amount: q.totals?.grandTotal,
-      currency: q.currency || "AED",
+      currency: q.currency || "PKR",
       date: q.issueDate || "",
     });
   });

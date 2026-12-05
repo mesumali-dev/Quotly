@@ -1,6 +1,6 @@
 "use client";
 
-import { DeleteDialog, Loader, ErrorDialog, Toast, RefreshIcon, PencilIcon, TrashIcon, SearchIcon } from "@/components/common/ui";
+import { DeleteDialog, TableSkeleton, ErrorDialog, Toast, RefreshIcon, PencilIcon, TrashIcon, SearchIcon } from "@/components/common/ui";
 import { useClientsContext } from "./ClientsContext";
 import { useClientsList } from "./logic";
 import type { clientsType } from "@/types/clientTypes";
@@ -22,12 +22,10 @@ export default function ManageClient({ initialClients }: ManageClientProps) {
 
   return (
     <div className="relative space-y-6">
-      {actionLoading && <Loader />}
-
       {/* Overview Box */}
-      <div className="bg-white rounded-lg border border-gray-100 shadow-sm px-4 sm:px-6 py-4 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
+      <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] px-4 sm:px-6 py-4 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
         <div>
-          <h3 className="text-sm sm:text-base font-bold text-dark text-center lg:text-left">Clients Overview</h3>
+          <h3 className="text-sm sm:text-base font-bold text-[#050403] text-center lg:text-left">Clients Overview</h3>
         </div>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
           {/* Search Input */}
@@ -38,28 +36,32 @@ export default function ManageClient({ initialClients }: ManageClientProps) {
               placeholder="Search client name, company, phone..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-gray-200 rounded pl-8 pr-8 py-2 text-xs font-medium outline-none focus:border-dark focus:ring-1 focus:ring-dark/20 text-gray-700 transition-all placeholder:text-gray-400"
+              className="w-full bg-white border border-gray-200 rounded-lg pl-8 pr-8 py-2 text-xs font-medium outline-none focus:border-[#F95F07] focus:ring-1 focus:ring-[#F95F07]/20 text-gray-700 transition-all placeholder:text-gray-400"
             />
             {isDebouncing && (
-              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1 text-[10px] text-amber-600 font-semibold bg-amber-50 px-1.5 py-0.5 rounded animate-pulse" title="Searching after 1s of typing stop...">
+              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1 text-[10px] text-[#F95F07] font-semibold bg-[#F95F07]/10 px-1.5 py-0.5 rounded animate-pulse" title="Searching after 1s of typing stop...">
                 1s...
               </span>
             )}
           </div>
-          <button onClick={refresh} className="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-primary/10 hover:bg-primary/20 text-primary border-none px-4 py-2 rounded text-xs font-bold transition-all duration-150 cursor-pointer">
-            <RefreshIcon size={13} className="shrink-0 text-primary" />
+          <button onClick={refresh} className="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-[#F95F07]/10 hover:bg-[#F95F07]/15 text-[#F95F07] border-none px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer">
+            <RefreshIcon size={13} className="shrink-0 text-[#F95F07]" />
             Refresh
           </button>
         </div>
       </div>
 
       {/* Table Box */}
-      <div className="bg-white rounded-lg border border-gray-100 shadow-sm overflow-hidden pt-4">
-        {/* Desktop Table */}
+      <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden pt-4">
+        {actionLoading ? (
+          <TableSkeleton columns={7} desktopBreakpoint="lg" />
+        ) : (
+          <>
+            {/* Desktop Table */}
         <div className="hidden lg:block overflow-x-auto">
           <table className="min-w-200 w-full bg-white">
             <thead>
-              <tr className="bg-gray-50/50 text-dark text-xs font-semibold tracking-wide capitalize border-t border-b border-gray-100">
+              <tr className="bg-gray-50/70 text-[#050403] text-xs font-semibold tracking-wide capitalize border-t border-b border-gray-100">
                 <th className="pt-4 pb-3 px-4 text-left">#</th>
                 <th className="pt-4 pb-3 px-4 text-left">Name</th>
                 <th className="pt-4 pb-3 px-4 text-left">Company</th>
@@ -72,16 +74,16 @@ export default function ManageClient({ initialClients }: ManageClientProps) {
             <tbody>
               {clients && clients.length > 0 ? (
                 clients.map((client, index) => (
-                  <tr key={client._id} className="border-b border-gray-100 hover:bg-gray-50 transition-all duration-150 text-[12.5px] font-medium text-dark">
-                    <td className="py-2.25 px-4">{index + 1}</td>
-                    <td className="py-2.25 px-4 font-medium text-gray-800">{client.clientName}</td>
-                    <td className="py-2.25 px-4">{client.clientType}</td>
-                    <td className="py-2.25 px-4">{client.clientPhone}</td>
-                    <td className="py-2.25 px-4 text-gray-600">{client.clientEmail || "-"}</td>
-                    <td className="py-2.25 px-4">
+                  <tr key={client._id} className="border-b border-gray-100 hover:bg-gray-50/70 transition-all duration-150 text-[12.5px] font-medium text-[#050403]">
+                    <td className="py-2.5 px-4">{index + 1}</td>
+                    <td className="py-2.5 px-4 font-semibold text-[#050403]">{client.clientName}</td>
+                    <td className="py-2.5 px-4">{client.clientType}</td>
+                    <td className="py-2.5 px-4">{client.clientPhone}</td>
+                    <td className="py-2.5 px-4 text-gray-600">{client.clientEmail || "-"}</td>
+                    <td className="py-2.5 px-4">
                       {isExpandedAddress[client._id] ? client.clientAddress : client.clientAddress.length > 18 ? client.clientAddress.slice(0, 18) + "..." : client.clientAddress}
                       {client.clientAddress.length > 18 && (
-                        <button onClick={() => toggleReadMore(client._id)} className="ml-2 text-primary hover:underline text-[10px] font-semibold cursor-pointer">
+                        <button onClick={() => toggleReadMore(client._id)} className="ml-2 text-[#F95F07] hover:underline text-[10px] font-semibold cursor-pointer">
                           {isExpandedAddress[client._id] ? "less" : "more"}
                         </button>
                       )}
@@ -116,8 +118,8 @@ export default function ManageClient({ initialClients }: ManageClientProps) {
               <div key={client._id} className="bg-white border border-gray-100 rounded-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.02)] space-y-4 hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
                 <div className="flex justify-between items-start">
                   <div className="space-y-1">
-                    <span className="text-[10px] font-bold text-primary uppercase tracking-wider bg-primary/5 px-2 py-0.5 rounded">Client</span>
-                    <h3 className="text-sm font-bold text-dark tracking-tight mt-1">{client.clientName}</h3>
+                    <span className="text-[10px] font-bold text-[#F95F07] uppercase tracking-wider bg-[#F95F07]/10 px-2 py-0.5 rounded">Client</span>
+                    <h3 className="text-sm font-bold text-[#050403] tracking-tight mt-1">{client.clientName}</h3>
                     <p className="text-[10px] text-gray-400 font-semibold">{client.clientType}</p>
                   </div>
                   <span className="text-xs font-bold text-gray-300">#{index + 1}</span>
@@ -149,7 +151,7 @@ export default function ManageClient({ initialClients }: ManageClientProps) {
                       <p className="text-[11px] text-gray-500 leading-relaxed font-medium">
                         {isExpandedAddress[client._id] ? client.clientAddress : client.clientAddress.length > 18 ? client.clientAddress.slice(0, 18) + "..." : client.clientAddress}
                         {client.clientAddress.length > 18 && (
-                          <button onClick={() => toggleReadMore(client._id)} className="ml-1 text-primary hover:underline font-semibold cursor-pointer">
+                          <button onClick={() => toggleReadMore(client._id)} className="ml-1 text-[#F95F07] hover:underline font-semibold cursor-pointer">
                             {isExpandedAddress[client._id] ? "less" : "more"}
                           </button>
                         )}
@@ -174,6 +176,8 @@ export default function ManageClient({ initialClients }: ManageClientProps) {
             <p className="text-center text-gray-500 text-xs py-10 font-bold uppercase tracking-widest">No clients found</p>
           )}
         </div>
+          </>
+        )}
       </div>
 
       {/* Dialogs */}

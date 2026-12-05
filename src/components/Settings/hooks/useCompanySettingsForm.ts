@@ -17,7 +17,7 @@ export function useCompanySettingsForm({ initial }: UseCompanySettingsFormOption
   const [address, setAddress] = useState(initial?.address ?? "");
   const [secondaryAddress, setSecondaryAddress] = useState(initial?.secondaryAddress ?? "");
   const [defaultVatTax, setDefaultVatTax] = useState<number | string>(initial?.defaultVatTax ?? "");
-  const [defaultCurrency, setDefaultCurrency] = useState<"AED" | "PKR">(initial?.defaultCurrency ?? "AED");
+  const [defaultCurrency, setDefaultCurrency] = useState<"AED" | "PKR">(initial?.defaultCurrency ?? "PKR");
 
   const buildPayload = useCallback(
     (): CompanySettingsPayload => ({

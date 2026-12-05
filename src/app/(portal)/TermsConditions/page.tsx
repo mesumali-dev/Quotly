@@ -12,13 +12,13 @@ export default async function TermsConditionsPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
         <div className="flex flex-col gap-1.5">
-          <h2 className="text-lg sm:text-[22px] font-bold tracking-wide text-dark capitalize">Terms &amp; Conditions</h2>
+          <h2 className="text-lg sm:text-[22px] font-bold tracking-wide text-[#050403] capitalize">Terms &amp; Conditions</h2>
           <div className="flex items-center gap-1.5 text-xs text-muted font-medium">
             <span>Dashboard</span>
             <ChevronRightIcon size={10} className="text-gray-400 shrink-0" />
             <span>Terms &amp; Conditions</span>
             <ChevronRightIcon size={10} className="text-gray-400 shrink-0" />
-            <span className="text-dark font-medium">Manage Terms &amp; Conditions</span>
+            <span className="text-[#050403] font-semibold">Manage Terms &amp; Conditions</span>
           </div>
         </div>
       </div>

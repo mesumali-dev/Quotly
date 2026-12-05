@@ -1,6 +1,6 @@
 import type { ChangeEvent } from "react";
 
-type FocusColor = "primary" | "blue";
+type FocusColor = "primary" | "blue" | "orange";
 
 interface InputFieldProps {
   id: string;
@@ -35,7 +35,7 @@ export default function InputField({ id, label, type = "text", placeholder, read
         value={value}
         min={min}
         max={max}
-        className={`w-full px-3 py-2 rounded bg-white border border-gray-200 text-dark text-sm font-normal tracking-wide transition-all duration-150 focus:outline-none disabled:bg-gray-50 disabled:text-gray-400 ${focusColor === "blue" ? "focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20" : "focus:border-primary"} ${className}`}
+        className={`w-full px-3 py-2 rounded bg-white border border-gray-200 text-dark text-sm font-normal tracking-wide transition-all duration-150 focus:outline-none disabled:bg-gray-50 disabled:text-gray-400 ${focusColor === "blue" ? "focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20" : focusColor === "orange" ? "focus:border-[#F95F07] focus:ring-1 focus:ring-[#F95F07]/20" : "focus:border-primary"} ${className}`}
       />
     </div>
   );

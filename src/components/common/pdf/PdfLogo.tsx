@@ -8,11 +8,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   logo: {
-    width: 138,
-    height: 92,
+    width: 148,
+    height: 37,
     objectFit: "contain",
-    marginLeft: -8,
-    marginBottom: -8
   },
 });
 

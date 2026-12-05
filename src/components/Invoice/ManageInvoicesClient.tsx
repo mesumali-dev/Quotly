@@ -33,13 +33,13 @@ export default function ManageInvoicesClient({ initialInvoices, clients, company
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
         <div className="flex flex-col gap-1.5">
-          <h2 className="text-lg sm:text-[22px] font-bold tracking-wide text-dark capitalize">{isEditing ? "Edit Invoice" : "Manage Invoices"}</h2>
+          <h2 className="text-lg sm:text-[22px] font-bold tracking-wide text-[#050403] capitalize">{isEditing ? "Edit Invoice" : "Manage Invoices"}</h2>
           <div className="flex items-center gap-1.5 text-xs text-muted font-medium">
             <span>Dashboard</span>
             <ChevronRightIcon size={10} className="text-gray-400 shrink-0" />
             <span>Invoice</span>
             <ChevronRightIcon size={10} className="text-gray-400 shrink-0" />
-            <span className="text-dark font-medium">{isEditing ? "Edit Invoice" : "Manage Invoices"}</span>
+            <span className="text-[#050403] font-semibold">{isEditing ? "Edit Invoice" : "Manage Invoices"}</span>
           </div>
         </div>
       </div>

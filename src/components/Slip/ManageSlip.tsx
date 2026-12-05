@@ -1,6 +1,6 @@
 "use client";
 
-import { DeleteDialog, Loader, SuccessDialog, ErrorDialog, Toast, RefreshIcon, PencilIcon, TrashIcon, DownloadIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon } from "@/components/common/ui";
+import { DeleteDialog, TableSkeleton, SuccessDialog, ErrorDialog, Toast, RefreshIcon, PencilIcon, TrashIcon, DownloadIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon } from "@/components/common/ui";
 import SlipPDF from "./Pdf/SlipPDF";
 import PDFDownloadButton from "../Quotation/Pdf/PDFDownloadButton";
 import { useSlipContext } from "./SlipContext";
@@ -21,6 +21,7 @@ interface ManageSlipProps {
 }
 
 export default function ManageSlip({ initialSlips, companySettings }: ManageSlipProps) {
+  const currency = companySettings?.defaultCurrency || "PKR";
   const { setIsEditing, setEditableSlip } = useSlipContext();
   const {
     searchQuery,
@@ -60,12 +61,10 @@ export default function ManageSlip({ initialSlips, companySettings }: ManageSlip
 
   return (
     <div className="relative space-y-6">
-      {actionLoading && <Loader />}
-
       {/* Filter Box */}
-      <div className="bg-white rounded-lg border border-gray-100 shadow-sm px-4 sm:px-6 py-4 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
+      <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] px-4 sm:px-6 py-4 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
         <div>
-          <h3 className="text-sm sm:text-base font-bold text-dark text-center lg:text-left">Slips Overview</h3>
+          <h3 className="text-sm sm:text-base font-bold text-[#050403] text-center lg:text-left">Slips Overview</h3>
         </div>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
           {/* Search Input */}
@@ -76,10 +75,10 @@ export default function ManageSlip({ initialSlips, companySettings }: ManageSlip
               placeholder="Search slip #, payer, invoice #..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-gray-200 rounded pl-8 pr-8 py-2 text-xs font-medium outline-none focus:border-dark focus:ring-1 focus:ring-dark/20 text-gray-700 transition-all placeholder:text-gray-400"
+              className="w-full bg-white border border-gray-200 rounded-lg pl-8 pr-8 py-2 text-xs font-medium outline-none focus:border-[#F95F07] focus:ring-1 focus:ring-[#F95F07]/20 text-gray-700 transition-all placeholder:text-gray-400"
             />
             {isDebouncing && (
-              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1 text-[10px] text-amber-600 font-semibold bg-amber-50 px-1.5 py-0.5 rounded animate-pulse" title="Searching after 1s of typing stop...">
+              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1 text-[10px] text-[#F95F07] font-semibold bg-[#F95F07]/10 px-1.5 py-0.5 rounded animate-pulse" title="Searching after 1s of typing stop...">
                 1s...
               </span>
             )}
@@ -87,28 +86,32 @@ export default function ManageSlip({ initialSlips, companySettings }: ManageSlip
 
           <div className="grid grid-cols-2 gap-3 w-full sm:flex sm:flex-row sm:items-center sm:w-auto">
             <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2">
-              <span className="text-[11px] sm:text-xs font-semibold text-dark tracking-wide">From:</span>
-              <input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} className="w-full sm:w-32.5 bg-white border border-gray-200 rounded px-2 sm:px-3 py-2 text-xs font-medium outline-none focus:border-dark focus:ring-1 focus:ring-dark/20 text-gray-700 transition-all [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-40 hover:[&::-webkit-calendar-picker-indicator]:opacity-75 [&::-webkit-calendar-picker-indicator]:scale-110" />
+              <span className="text-[11px] sm:text-xs font-semibold text-[#050403] tracking-wide">From:</span>
+              <input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} className="w-full sm:w-32.5 bg-white border border-gray-200 rounded-lg px-2 sm:px-3 py-2 text-xs font-medium outline-none focus:border-[#F95F07] focus:ring-1 focus:ring-[#F95F07]/20 text-gray-700 transition-all [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-40 hover:[&::-webkit-calendar-picker-indicator]:opacity-75 [&::-webkit-calendar-picker-indicator]:scale-110" />
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2">
-              <span className="text-[11px] sm:text-xs font-semibold text-dark tracking-wide">To:</span>
-              <input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} className="w-full sm:w-32.5 bg-white border border-gray-200 rounded px-2 sm:px-3 py-2 text-xs font-medium outline-none focus:border-dark focus:ring-1 focus:ring-dark/20 text-gray-700 transition-all [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-40 hover:[&::-webkit-calendar-picker-indicator]:opacity-75 [&::-webkit-calendar-picker-indicator]:scale-110" />
+              <span className="text-[11px] sm:text-xs font-semibold text-[#050403] tracking-wide">To:</span>
+              <input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} className="w-full sm:w-32.5 bg-white border border-gray-200 rounded-lg px-2 sm:px-3 py-2 text-xs font-medium outline-none focus:border-[#F95F07] focus:ring-1 focus:ring-[#F95F07]/20 text-gray-700 transition-all [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-40 hover:[&::-webkit-calendar-picker-indicator]:opacity-75 [&::-webkit-calendar-picker-indicator]:scale-110" />
             </div>
           </div>
-          <button onClick={refresh} className="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-primary/10 hover:bg-primary/20 text-primary border-none px-4 py-2 rounded text-xs font-bold transition-all duration-150 cursor-pointer">
-            <RefreshIcon size={13} className="shrink-0 text-primary" />
+          <button onClick={refresh} className="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-[#F95F07]/10 hover:bg-[#F95F07]/15 text-[#F95F07] border-none px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer">
+            <RefreshIcon size={13} className="shrink-0 text-[#F95F07]" />
             Refresh
           </button>
         </div>
       </div>
 
       {/* Table Box */}
-      <div className="bg-white rounded-lg border border-gray-100 shadow-sm overflow-hidden pt-4">
-        {/* Desktop View */}
+      <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden pt-4">
+        {actionLoading ? (
+          <TableSkeleton columns={8} hasBadgeColumn />
+        ) : (
+          <>
+            {/* Desktop View */}
         <div className="hidden md:block w-full overflow-x-auto">
           <table className="min-w-200 w-full bg-white">
             <thead>
-              <tr className="bg-gray-50/50 text-dark text-xs font-semibold tracking-wide capitalize border-t border-b border-gray-100">
+              <tr className="bg-gray-50/70 text-[#050403] text-xs font-semibold tracking-wide capitalize border-t border-b border-gray-100">
                 <th className="pt-4 pb-3 px-4 text-left">#</th>
                 <th className="pt-4 pb-3 px-4 text-left">Slip Number</th>
                 <th className="pt-4 pb-3 px-4 text-left">Type</th>
@@ -122,16 +125,16 @@ export default function ManageSlip({ initialSlips, companySettings }: ManageSlip
 
             <tbody>
               {paginatedSlips.map((item, index) => (
-                <tr key={item._id} className="border-b border-gray-100 hover:bg-gray-50 transition-all duration-150 text-[12.5px] font-medium text-dark">
-                  <td className="py-2.25 px-4">{startIndex + index + 1}</td>
-                  <td className="py-2.25 px-4 text-dark">{item.slipNumber}</td>
+                <tr key={item._id} className="border-b border-gray-100 hover:bg-gray-50/70 transition-all duration-150 text-[12.5px] font-medium text-[#050403]">
+                  <td className="py-2.5 px-4">{startIndex + index + 1}</td>
+                  <td className="py-2.5 px-4 font-semibold text-[#050403]">{item.slipNumber}</td>
                   <td className="py-2.25 px-4">
                     <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tight ${getPaymentOption(item) === "Partial" ? "bg-amber-100 text-amber-700" : getPaymentOption(item) === "Unpaid" ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"}`}>{getPaymentOption(item) === "Unpaid" ? "Not Paid" : getPaymentOption(item)}</span>
                   </td>
                   <td className="py-2.25 px-4">{item.payerName}</td>
                   <td className="py-2.25 px-4">{item.paymentDate ? new Date(item.paymentDate).toLocaleDateString() : "N/A"}</td>
-                  <td className="py-2.25 px-4">{item.totalAmount} AED</td>
-                  <td className="py-2.25 px-4 text-red-500">{item.pendingAmount} AED</td>
+                  <td className="py-2.25 px-4">{item.totalAmount} {currency}</td>
+                  <td className="py-2.25 px-4 text-red-500">{item.pendingAmount} {currency}</td>
                   <td className="py-2.25 px-4">
                     <div className="flex items-center space-x-6">
                       <button onClick={() => handleEdit(item)} title="Edit" className="text-blue-500 hover:text-blue-600 transition-colors duration-150 cursor-pointer">
@@ -158,21 +161,21 @@ export default function ManageSlip({ initialSlips, companySettings }: ManageSlip
               <div className="flex justify-between items-start">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[10px] font-bold text-primary uppercase tracking-wider bg-primary/5 px-2 py-0.5 rounded">Slip</span>
+                    <span className="text-[10px] font-bold text-[#F95F07] uppercase tracking-wider bg-[#F95F07]/10 px-2 py-0.5 rounded">Slip</span>
                     <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tight ${getPaymentOption(item) === "Partial" ? "bg-amber-100 text-amber-700" : getPaymentOption(item) === "Unpaid" ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"}`}>{getPaymentOption(item) === "Unpaid" ? "Not Paid" : getPaymentOption(item)}</span>
                   </div>
-                  <h3 className="text-sm font-bold text-dark tracking-tight mt-1">{item.slipNumber}</h3>
+                  <h3 className="text-sm font-bold text-[#050403] tracking-tight mt-1">{item.slipNumber}</h3>
                   <p className="text-[10px] text-gray-400 font-semibold">{item.paymentDate ? new Date(item.paymentDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "N/A"}</p>
                 </div>
                 <div className="text-right">
                   <span className="text-xs text-gray-400 font-medium block uppercase tracking-wider">Amount</span>
-                  <span className="text-sm font-bold text-dark block mt-0.5">{item.totalAmount} AED</span>
-                  <p className="text-[10px] font-bold text-red-500 uppercase tracking-widest mt-0.5">Pending: {item.pendingAmount} AED</p>
+                  <span className="text-sm font-bold text-[#050403] block mt-0.5">{item.totalAmount} {currency}</span>
+                  <p className="text-[10px] font-bold text-red-500 uppercase tracking-widest mt-0.5">Pending: {item.pendingAmount} {currency}</p>
                 </div>
               </div>
 
               <div className="bg-gray-50/50 rounded-lg p-3 flex items-center gap-3 border border-gray-100/50">
-                <div className="w-8 h-8 rounded-full bg-dark/5 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-[#050403]/5 flex items-center justify-center shrink-0">
                   <svg className="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
@@ -207,19 +210,21 @@ export default function ManageSlip({ initialSlips, companySettings }: ManageSlip
               Showing {totalEntries === 0 ? 0 : startIndex + 1} to {endIndex} of {totalEntries} entries
             </div>
             <div className="flex items-center gap-1.5">
-              <button onClick={() => setCurrentPage(Math.max(currentPage - 1, 1))} disabled={currentPage === 1} className="w-8 h-8 flex items-center justify-center rounded text-xs font-semibold bg-white text-gray-500 hover:bg-gray-50 border border-gray-200 disabled:opacity-40 disabled:hover:bg-white cursor-pointer disabled:cursor-not-allowed transition-colors">
+              <button onClick={() => setCurrentPage(Math.max(currentPage - 1, 1))} disabled={currentPage === 1} className="w-8 h-8 flex items-center justify-center rounded-lg text-xs font-semibold bg-white text-gray-500 hover:bg-gray-50 border border-gray-200 disabled:opacity-40 disabled:hover:bg-white cursor-pointer disabled:cursor-not-allowed transition-colors">
                 <ChevronLeftIcon size={14} />
               </button>
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                <button key={page} onClick={() => setCurrentPage(page)} className={`w-8 h-8 flex items-center justify-center rounded text-xs font-semibold border transition-colors cursor-pointer ${currentPage === page ? "bg-primary text-white border-primary" : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"}`}>
+                <button key={page} onClick={() => setCurrentPage(page)} className={`w-8 h-8 flex items-center justify-center rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${currentPage === page ? "bg-[#F95F07] text-white border-[#F95F07]" : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"}`}>
                   {page}
                 </button>
               ))}
-              <button onClick={() => setCurrentPage(Math.min(currentPage + 1, totalPages))} disabled={currentPage === totalPages} className="w-8 h-8 flex items-center justify-center rounded text-xs font-semibold bg-white text-gray-500 hover:bg-gray-50 border border-gray-200 disabled:opacity-40 disabled:hover:bg-white cursor-pointer disabled:cursor-not-allowed transition-colors">
+              <button onClick={() => setCurrentPage(Math.min(currentPage + 1, totalPages))} disabled={currentPage === totalPages} className="w-8 h-8 flex items-center justify-center rounded-lg text-xs font-semibold bg-white text-gray-500 hover:bg-gray-50 border border-gray-200 disabled:opacity-40 disabled:hover:bg-white cursor-pointer disabled:cursor-not-allowed transition-colors">
                 <ChevronRightIcon size={14} />
               </button>
             </div>
           </div>
+        )}
+          </>
         )}
 
         {showDeleteDialog && (

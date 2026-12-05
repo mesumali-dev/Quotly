@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Sign In | AL Jabal Technical Services",
+  title: "Sign In | Quotly",
   description:
-    "Sign in to the AL Jabal Technical Services portal to manage quotations, invoices, and client projects.",
+    "Sign in to Quotly — an AI-based invoice management system to manage quotations, invoices, and client projects.",
   keywords: [
-    "AL Jabal Technical Services",
-    "AL Jabal Tech",
+    "Quotly",
+    "AI Invoice Management",
     "Login",
     "Sign In",
     "Portal",
-    "Technical Services",
+    "Invoicing",
   ],
   openGraph: {
-    title: "Sign In | AL Jabal Technical Services",
+    title: "Sign In | Quotly",
     description:
-      "Access your AL Jabal Technical Services Portal — manage quotations, invoices, and clients.",
+      "Access your Quotly AI Invoice Management Portal — manage quotations, invoices, and clients.",
     type: "website",
   },
 };

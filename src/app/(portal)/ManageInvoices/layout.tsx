@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Manage Invoices | AL Jabal Technical Services",
-  description: "Browse, edit, delete, and convert invoices to payment slips for AL Jabal Technical Services.",
+  title: "Manage Invoices | Quotly",
+  description: "Browse, edit, delete, and convert invoices to payment slips for Quotly.",
 };
 
 export default function ManageInvoicesLayout({ children }: { children: React.ReactNode }) {

@@ -42,7 +42,7 @@ export const AddQuotation = defineType({
           { title: "PKR (Pakistani Rupee)", value: "PKR" },
         ],
       },
-      initialValue: "AED",
+      initialValue: "PKR",
     }),
 
     // Client Info

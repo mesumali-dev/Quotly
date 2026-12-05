@@ -12,8 +12,8 @@ const statCards: ReadonlyArray<{
     label: "Total Quotations",
     icon: ClipboardListIcon,
     key: "quotations",
-    colorClass: "bg-primary/10 border-primary/5 text-primary shadow-[0_4px_12px_rgba(179,128,43,0.08)]",
-    trendColor: "text-primary",
+    colorClass: "bg-[#F95F07]/10 border-[#F95F07]/15 text-[#F95F07] shadow-[0_4px_12px_rgba(249,95,7,0.10)]",
+    trendColor: "text-[#F95F07]",
   },
   {
     label: "Payment Slips",
@@ -46,15 +46,15 @@ export default function StatCardsSection({ counts }: StatCardsSectionProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
       {statCards.map(({ label, icon: Icon, key, colorClass, trendColor }) => (
-        <div key={key} className="bg-white rounded-lg p-4 sm:p-6 flex items-center justify-between shadow-[0_8px_24px_rgba(0,0,0,0.04)]">
+        <div key={key} className="bg-white rounded-xl p-4 sm:p-6 flex items-center justify-between shadow-[0_8px_24px_rgba(0,0,0,0.04)] border border-slate-100/90">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             {/* Icon container */}
             <div className={`w-10 h-12 rounded-lg border flex items-center justify-center shrink-0 ${colorClass}`}>
               <Icon className="w-5.5 h-5.5" />
             </div>
             <div className="space-y-0.5 min-w-0">
-              <p className="text-[11px] sm:text-xs font-semibold capitalize tracking-wider whitespace-nowrap">{label}</p>
-              <p className="text-xl sm:text-2xl font-bold">{counts[key] ?? 0}</p>
+              <p className="text-[11px] sm:text-xs font-semibold text-[#050403]/70 capitalize tracking-wider whitespace-nowrap">{label}</p>
+              <p className="text-xl sm:text-2xl font-bold text-[#050403]">{counts[key] ?? 0}</p>
             </div>
           </div>
           {/* Curve line trend sparkline on the bottom right side */}

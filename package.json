@@ -1,7 +1,7 @@
 {
-  "name": "al-jabal-tech-portal",
+  "name": "quotly-portal",
   "version": "1.0.0",
-  "description": "Portal for AL Jabal Technical Services",
+  "description": "AI-based invoice management system for Quotly",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -12,16 +12,17 @@
   "dependencies": {
     "@react-pdf/renderer": "^4.5.1",
     "@sanity/client": "^7.22.0",
-    "@sanity/image-url": "^2.1.1",
+    "@sanity/icons": "^5.4.0",
+    "@sanity/image-url": "^2.2.0",
     "@sanity/vision": "^5.31.2",
     "next": "^16.2.4",
-    "next-sanity": "^13.3.4",
+    "next-sanity": "^12.4.5",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "react-icons": "^5.6.0",
     "recharts": "^3.8.1",
     "sanity": "^5.31.2",
-    "styled-components": "^6.6.0",
+    "styled-components": "^6.7.0",
     "uuid": "^14.0.0"
   },
   "devDependencies": {

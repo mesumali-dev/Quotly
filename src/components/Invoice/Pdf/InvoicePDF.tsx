@@ -23,10 +23,12 @@ Font.register({
   ],
 });
 
-// Brand palette
+// Brand palette (matches Quotly logo & dashboard spec)
 const C = {
-  brandMain: "#1c1c1c",
-  accent: "#b3802b",
+  brandMain: "#050403",
+  accent: "#F95F07",
+  accentSurface: "#FFF5EF",
+  accentBorder: "#F3D5C2",
   text: "#334155",
   light: "#64748B",
   border: "#E2E8F0",
@@ -37,45 +39,45 @@ const C = {
 };
 
 const styles = StyleSheet.create({
-  page: { paddingTop: 20, paddingHorizontal: 40, paddingBottom: 70, fontFamily: "Roboto", fontSize: 10, color: C.text, backgroundColor: "#fff", lineHeight: 1.5 },
+  page: { paddingTop: 28, paddingHorizontal: 40, paddingBottom: 70, fontFamily: "Roboto", fontSize: 10, color: C.text, backgroundColor: "#fff", lineHeight: 1.5 },
 
   // ── HEADER ──
-  headerRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end", paddingBottom: 14, borderBottomWidth: 1.5, borderBottomColor: "#ce9f4f", marginBottom: 18 },
+  headerRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottomWidth: 1.5, borderBottomColor: C.accent, marginBottom: 16 },
   logoContainer: { justifyContent: "center" },
-  headerMeta: { alignItems: "flex-end", marginBottom: 10 },
-  docTitle: { fontSize: 26, fontFamily: "Arimo", fontWeight: 700, color: "#0f172a", textAlign: "right", lineHeight: 1, letterSpacing: 0.5 },
-  docTitleBar: { width: 115, height: 1.8, backgroundColor: "#ce9f4f", marginTop: 4, marginBottom: 6 },
+  headerMeta: { alignItems: "flex-end", justifyContent: "center" },
+  docTitle: { fontSize: 25, fontFamily: "Arimo", fontWeight: 700, color: C.brandMain, textAlign: "right", lineHeight: 1, letterSpacing: 0.5 },
+  docTitleBar: { width: 115, height: 1.8, backgroundColor: C.accent, marginTop: 4, marginBottom: 5 },
   docSubtitle: { fontSize: 8.5, color: "#475569", fontFamily: "Roboto", fontWeight: 500, textTransform: "uppercase", letterSpacing: 2, textAlign: "right", lineHeight: 1.2 },
   refQuoteLine: { marginTop: 3, textAlign: "right", flexDirection: "row", alignItems: "baseline" },
   refQuoteLbl: { fontSize: 8.5, color: "#64748b", fontFamily: "Roboto", fontWeight: 400 },
-  refQuoteVal: { fontSize: 8.5, color: "#0f172a", fontFamily: "Roboto", fontWeight: 700, marginLeft: 3 },
+  refQuoteVal: { fontSize: 8.5, color: C.brandMain, fontFamily: "Roboto", fontWeight: 700, marginLeft: 3 },
 
   // ── META BAR ──
-  metaBar: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingBottom: 9, paddingTop: -9, borderBottomWidth: 0.8, borderBottomColor: "#e5e7eb", marginBottom: 18 },
+  metaBar: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, borderBottomWidth: 0.8, borderBottomColor: "#e5e7eb", marginBottom: 18 },
   metaRight: { flexDirection: "row" },
   metaBox: { flexDirection: "row", alignItems: "baseline", marginLeft: 32 },
   metaBoxMain: { flexDirection: "row", alignItems: "baseline" },
   metaLbl: { fontSize: 9, color: "#374151", fontFamily: "Roboto", fontWeight: 400, marginRight: 4 },
-  metaVal: { fontSize: 9, color: "#0f172a", fontFamily: "Roboto", fontWeight: 500 },
+  metaVal: { fontSize: 9, color: C.brandMain, fontFamily: "Roboto", fontWeight: 500 },
 
   // ── ADDRESS SECTION ──
   addressSection: { flexDirection: "row", marginBottom: 20, paddingVertical: 4 },
   addressBlock: { flex: 1, paddingRight: 12 },
-  addressBlockTo: { flex: 1, paddingLeft: 18, borderLeftWidth: 1.2, borderLeftColor: "#b8862d" },
-  addressTitle: { fontSize: 9, fontFamily: "Roboto", fontWeight: 700, textTransform: "uppercase", color: "#b8862d", marginBottom: 4, letterSpacing: 0.6 },
-  addressName: { fontSize: 11, fontFamily: "Roboto", fontWeight: 700, color: "#0f172a", marginBottom: 2 },
+  addressBlockTo: { flex: 1, paddingLeft: 18, borderLeftWidth: 1.2, borderLeftColor: C.accent },
+  addressTitle: { fontSize: 9, fontFamily: "Roboto", fontWeight: 700, textTransform: "uppercase", color: C.accent, marginBottom: 4, letterSpacing: 0.6 },
+  addressName: { fontSize: 11, fontFamily: "Roboto", fontWeight: 700, color: C.brandMain, marginBottom: 2 },
   addressDetail: { fontSize: 9, color: "#334155", lineHeight: 1.5 },
-  emailText: { color: "#b8862d" },
+  emailText: { color: C.accent },
 
   // ── ITEMS TABLE ──
   tableContainer: { marginBottom: 20, borderWidth: 1, borderColor: "#e5e7eb", borderRadius: 6, overflow: "hidden" },
-  tableHeaderRow: { flexDirection: "row", alignItems: "stretch", backgroundColor: "#f1e7d3" },
-  goldDivider: { height: 1.5, backgroundColor: "#ce9f4f", width: "100%" },
-  thCol: { justifyContent: "center", alignItems: "center", paddingVertical: 7, paddingHorizontal: 4, borderRightWidth: 1, borderRightColor: "#decbbf" },
-  thColItem: { justifyContent: "center", paddingVertical: 7, paddingLeft: 14, paddingRight: 4, borderRightWidth: 1, borderRightColor: "#decbbf" },
+  tableHeaderRow: { flexDirection: "row", alignItems: "stretch", backgroundColor: C.accentSurface },
+  accentDivider: { height: 1.5, backgroundColor: C.accent, width: "100%" },
+  thCol: { justifyContent: "center", alignItems: "center", paddingVertical: 7, paddingHorizontal: 4, borderRightWidth: 1, borderRightColor: C.accentBorder },
+  thColItem: { justifyContent: "center", paddingVertical: 7, paddingLeft: 14, paddingRight: 4, borderRightWidth: 1, borderRightColor: C.accentBorder },
   thColLast: { justifyContent: "center", alignItems: "center", paddingVertical: 7, paddingHorizontal: 4 },
-  thText: { color: "#18181b", fontFamily: "Roboto", fontWeight: 700, fontSize: 9, textTransform: "uppercase", letterSpacing: 0.6, textAlign: "center", lineHeight: 1 },
-  thTextLeft: { color: "#18181b", fontFamily: "Roboto", fontWeight: 700, fontSize: 9, textTransform: "uppercase", letterSpacing: 0.6, textAlign: "left", lineHeight: 1 },
+  thText: { color: C.brandMain, fontFamily: "Roboto", fontWeight: 700, fontSize: 9, textTransform: "uppercase", letterSpacing: 0.6, textAlign: "center", lineHeight: 1 },
+  thTextLeft: { color: C.brandMain, fontFamily: "Roboto", fontWeight: 700, fontSize: 9, textTransform: "uppercase", letterSpacing: 0.6, textAlign: "left", lineHeight: 1 },
   tableRow: { flexDirection: "row", alignItems: "stretch", backgroundColor: "#ffffff", borderBottomWidth: 1, borderBottomColor: "#f0f0f0" },
   tableRowLast: { borderBottomWidth: 0 },
   tdCol: { justifyContent: "center", paddingVertical: 9.5, paddingHorizontal: 4, borderRightWidth: 1, borderRightColor: "#f0f0f0" },
@@ -89,8 +91,8 @@ const styles = StyleSheet.create({
   rowNum: { color: "#475569", fontSize: 9, fontFamily: "Roboto", fontWeight: 400, textAlign: "center" },
   qtyText: { color: "#475569", fontSize: 9, fontFamily: "Roboto", fontWeight: 500, textAlign: "center" },
   priceText: { color: "#334155", fontSize: 9, fontFamily: "Roboto", fontWeight: 500, textAlign: "center" },
-  totalText: { color: "#0f172a", fontSize: 9, fontFamily: "Roboto", fontWeight: 500, textAlign: "center" },
-  itemTitle: { color: "#0f172a", fontSize: 9, fontFamily: "Roboto", fontWeight: 500, lineHeight: 1.2 },
+  totalText: { color: C.brandMain, fontSize: 9, fontFamily: "Roboto", fontWeight: 500, textAlign: "center" },
+  itemTitle: { color: C.brandMain, fontSize: 9, fontFamily: "Roboto", fontWeight: 500, lineHeight: 1.2 },
   itemDesc: { color: "#374151", fontSize: 9, fontFamily: "Roboto", fontWeight: 400, lineHeight: 1.4, marginTop: 1.5 },
 
   // ── TOTALS ──
@@ -102,7 +104,7 @@ const styles = StyleSheet.create({
   totalVal: { color: C.brandMain, fontSize: 8.5 },
   balanceRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingVertical: 5, paddingHorizontal: 4, marginTop: 2 },
   balanceLbl: { color: C.brandMain, fontFamily: "Roboto", fontWeight: 700, fontSize: 9.5, textTransform: "uppercase" },
-  balanceVal: { color: C.brandMain, fontFamily: "Roboto", fontWeight: 700, fontSize: 10 },
+  balanceVal: { color: C.accent, fontFamily: "Roboto", fontWeight: 700, fontSize: 10 },
 
   // ── TERMS / RICH CONTENT ──
   richContent: { marginTop: 18, paddingTop: 4 },
@@ -111,13 +113,13 @@ const styles = StyleSheet.create({
 
   // ── FOOTER ──
   footer: { position: "absolute", bottom: 22, left: 40, right: 40 },
-  footerInner: { paddingTop: 10, borderTopWidth: 1.5, borderTopColor: "#b8862d", flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  footerInner: { paddingTop: 10, borderTopWidth: 1.5, borderTopColor: C.accent, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   footerSection: { flexDirection: "row", alignItems: "center", flex: 1.2 },
   footerSectionCenter: { flexDirection: "row", alignItems: "center", justifyContent: "center", flex: 1.2 },
   footerSectionRight: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end", flex: 1.6 },
   footerDivider: { width: 1, height: 22, backgroundColor: "#e2e8f0", marginHorizontal: 8 },
   footerText: { fontSize: 7.6, fontFamily: "Roboto", fontWeight: 400, color: "#334155", lineHeight: 1.35 },
-  footerTag: { fontFamily: "Roboto", fontWeight: 700, color: "#b8862d", fontSize: 7.4 },
+  footerTag: { fontFamily: "Roboto", fontWeight: 700, color: C.accent, fontSize: 7.4 },
   footerIcon: { width: 11, height: 11, marginRight: 6 },
 });
 
@@ -148,7 +150,7 @@ const InvoicePDF = ({ data, company: dynamicCompany, slips, totalReceived }: Inv
   const pendingAmount = Math.max(0, data.totals.grandTotal - totalReceivedAmount);
 
 
-  const currency = data.currency || "AED";
+  const currency = data.currency || "PKR";
   const lastIndex = data.items.length - 1;
 
   const rawHeading = data.invoiceHeading?.trim() || "";
@@ -262,8 +264,8 @@ const InvoicePDF = ({ data, company: dynamicCompany, slips, totalReceived }: Inv
               <Text style={styles.thText}>TOTAL</Text>
             </View>
           </View>
-          {/* Gold Accent Divider Bar */}
-          <View style={styles.goldDivider} />
+          {/* Accent Divider Bar */}
+          <View style={styles.accentDivider} />
           {/* Rows */}
           {data.items.map((item, i) => {
             const isLast = i === lastIndex;
@@ -357,7 +359,7 @@ const InvoicePDF = ({ data, company: dynamicCompany, slips, totalReceived }: Inv
             {/* Phone Column */}
             <View style={styles.footerSection}>
               <Svg viewBox="0 0 24 24" style={styles.footerIcon}>
-                <Path fill="#b8862d" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                <Path fill="#F95F07" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
               </Svg>
               <View>
                 {company.contact ? (
@@ -380,8 +382,8 @@ const InvoicePDF = ({ data, company: dynamicCompany, slips, totalReceived }: Inv
             {/* Email Column */}
             <View style={styles.footerSectionCenter}>
               <Svg viewBox="0 0 24 24" style={styles.footerIcon}>
-                <Path fill="none" stroke="#b8862d" strokeWidth="1.8" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />
-                <Path fill="none" stroke="#b8862d" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="m3 6 9 7 9-7" />
+                <Path fill="none" stroke="#F95F07" strokeWidth="1.8" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />
+                <Path fill="none" stroke="#F95F07" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="m3 6 9 7 9-7" />
               </Svg>
               <View>
                 {company.email ? <Text style={styles.footerText}>{company.email}</Text> : null}
@@ -394,7 +396,7 @@ const InvoicePDF = ({ data, company: dynamicCompany, slips, totalReceived }: Inv
             {/* Address Column */}
             <View style={styles.footerSectionRight}>
               <Svg viewBox="0 0 24 24" style={styles.footerIcon}>
-                <Path fill="#b8862d" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
+                <Path fill="#F95F07" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
               </Svg>
               <View>
                 {company.address ? (
