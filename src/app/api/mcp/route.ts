@@ -49,7 +49,10 @@ const authenticatedMcpHandler = withMcpAuth(
     return withCors(res);
   },
   async (_req, bearerToken) => verifyConnectorBearerToken(bearerToken),
-  { required: true },
+  {
+    required: true,
+    resourceMetadataPath: "/.well-known/oauth-protected-resource",
+  },
 );
 
 export async function GET(req: Request) {

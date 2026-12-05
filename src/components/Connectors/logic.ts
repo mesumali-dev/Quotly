@@ -23,12 +23,12 @@ export const PLATFORM_GUIDES: PlatformGuide[] = [
   {
     id: "claude",
     title: "Claude",
-    subtitle: "Claude Connectors & Claude Desktop",
-    protocol: "Remote MCP (Streamable HTTP)",
-    badgeText: "MCP Standard",
+    subtitle: "Claude Connectors (OAuth 2.1) & Claude Desktop",
+    protocol: "Remote MCP + OAuth 2.1",
+    badgeText: "OAuth + MCP",
     steps: [
       "Open Claude -> Settings -> Connectors -> Add Custom Connector.",
-      "Paste the Universal MCP URL (/api/mcp) and add your Bearer API Key.",
+      "Paste the Universal MCP URL (/api/mcp) and click Connect — sign in on the Quotly Authorize popup.",
       "Ask Claude to create a quotation or invoice and click the returned PDF link.",
     ],
     samplePrompt:
@@ -37,13 +37,13 @@ export const PLATFORM_GUIDES: PlatformGuide[] = [
   {
     id: "chatgpt",
     title: "ChatGPT",
-    subtitle: "ChatGPT MCP Connectors & Custom GPT Actions",
-    protocol: "MCP + OpenAPI 3.1",
-    badgeText: "MCP + Actions",
+    subtitle: "ChatGPT MCP Connectors (OAuth) & Custom GPT Actions",
+    protocol: "MCP OAuth 2.1 + OpenAPI 3.1",
+    badgeText: "OAuth + MCP",
     steps: [
-      "For ChatGPT Connectors: add the Universal MCP URL (/api/mcp) with Bearer Authentication.",
-      "For Custom GPT Actions: import the OpenAPI Schema URL (/api/plugin/openapi.json) and select Bearer Auth.",
-      "Prompt GPT to draft quotations, convert quotes to invoices, or record payment slips.",
+      "In ChatGPT Plugins / Apps modal: enter Name 'Quotly', upload plugin-icon.png (256x256 PNG), paste the Universal MCP URL (/api/mcp), and select Authentication = OAuth.",
+      "Click Create / Connect — sign in on the Quotly Authorize popup to finish OAuth setup automatically.",
+      "Prompt ChatGPT to draft quotations, convert quotes to invoices, or send you PDF download links.",
     ],
     samplePrompt:
       "Create an invoice in Quotly for Metro Builders for Cloud Hosting (35,000 PKR x 2) and send me the PDF download link.",
@@ -100,6 +100,7 @@ export function useConnectorsHub(initial: {
   const origin = initial.initialOrigin.replace(/\/$/, "");
   const mcpEndpointUrl = `${origin}/api/mcp`;
   const openApiSchemaUrl = `${origin}/api/plugin/openapi.json`;
+  const pluginIconUrl = `${origin}/plugin-icon.png`;
 
   const mcpJsonConfig = JSON.stringify(
     {
@@ -238,6 +239,7 @@ export function useConnectorsHub(initial: {
     setErrorMessage,
     mcpEndpointUrl,
     openApiSchemaUrl,
+    pluginIconUrl,
     mcpJsonConfig,
     activeGuide,
     handleCreateKey,

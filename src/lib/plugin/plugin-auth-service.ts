@@ -12,15 +12,70 @@ import type {
 } from "@/types/plugin";
 
 const KEY_PREFIX = "qtly_";
+const OAUTH_ACCESS_PREFIX = "qtly_oat_";
+const OAUTH_REFRESH_PREFIX = "qtly_ort_";
 const DEFAULT_SCOPES = ["quotations:write", "invoices:write", "slips:write", "clients:write", "dashboard:read"];
 const PDF_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7;
+const OAUTH_CODE_TTL_SECONDS = 60 * 5;
+const OAUTH_ACCESS_TTL_SECONDS = 60 * 60 * 24 * 30;
+const OAUTH_REFRESH_TTL_SECONDS = 60 * 60 * 24 * 90;
 
 export type PdfResourceType = "quotation" | "invoice" | "slip";
+
+interface SignedOAuthCodePayload {
+  kind: "oauth_code";
+  clientId: string;
+  redirectUri: string;
+  codeChallenge?: string;
+  codeChallengeMethod?: string;
+  scope: string;
+  platform: string;
+  exp: number;
+}
+
+interface SignedOAuthTokenPayload {
+  kind: "oauth_access" | "oauth_refresh";
+  clientId: string;
+  scope: string;
+  platform: string;
+  exp: number;
+}
 
 function getSigningSecret(): string {
   const configured = process.env.PLUGIN_SIGNING_SECRET || process.env.SANITY_API_TOKEN || process.env.ADMIN_PASSWORD;
   if (configured) return configured;
   return "quotly-local-dev-signing-secret";
+}
+
+function signJsonToken<T extends object>(prefix: string, payload: T): string {
+  const encoded = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+  const sig = createHmac("sha256", getSigningSecret()).update(`${prefix}${encoded}`).digest("base64url");
+  return `${prefix}${encoded}.${sig}`;
+}
+
+function verifyJsonToken<T extends { exp: number }>(token: string, prefix: string): T | null {
+  if (!token.startsWith(prefix)) return null;
+  const bodyAndSig = token.slice(prefix.length);
+  const dotIndex = bodyAndSig.indexOf(".");
+  if (dotIndex <= 0) return null;
+
+  const encoded = bodyAndSig.slice(0, dotIndex);
+  const providedSig = bodyAndSig.slice(dotIndex + 1);
+  const expectedSig = createHmac("sha256", getSigningSecret()).update(`${prefix}${encoded}`).digest("base64url");
+
+  const a = Buffer.from(providedSig, "utf8");
+  const b = Buffer.from(expectedSig, "utf8");
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+
+  try {
+    const parsed = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as T;
+    if (!Number.isFinite(parsed.exp) || parsed.exp < Math.floor(Date.now() / 1000)) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
 }
 
 function hashApiKey(rawKey: string): string {
@@ -124,6 +179,18 @@ export async function verifyConnectorBearerToken(bearerToken?: string): Promise<
   const trimmed = bearerToken.trim();
   if (!trimmed) return undefined;
 
+  if (trimmed.startsWith(OAUTH_ACCESS_PREFIX)) {
+    const oauthPayload = verifyJsonToken<SignedOAuthTokenPayload>(trimmed, OAUTH_ACCESS_PREFIX);
+    if (!oauthPayload || oauthPayload.kind !== "oauth_access") return undefined;
+    return {
+      token: trimmed,
+      clientId: oauthPayload.clientId,
+      scopes: oauthPayload.scope.split(/\s+/).filter(Boolean),
+      expiresAt: oauthPayload.exp,
+      extra: { platform: oauthPayload.platform, keyName: "OAuth Connector" },
+    };
+  }
+
   const envKey = process.env.QUOTLY_MCP_API_KEY;
   if (envKey && envKey.length === trimmed.length) {
     const a = Buffer.from(envKey, "utf8");
@@ -226,4 +293,130 @@ export async function listPluginActivity(limit = 20): Promise<PluginActivityReco
     console.error("[plugin-auth] listPluginActivity error:", error);
     return [];
   }
+}
+
+// <======< MCP OAuth 2.1 (RFC 7591 + PKCE S256) Helpers >======>
+export function detectOAuthPlatform(clientName?: string, redirectUri?: string): ConnectorPlatform {
+  const hint = `${clientName || ""} ${redirectUri || ""}`.toLowerCase();
+  if (hint.includes("openai") || hint.includes("chatgpt")) return "chatgpt";
+  if (hint.includes("claude") || hint.includes("anthropic")) return "claude";
+  if (hint.includes("gemini") || hint.includes("google")) return "gemini";
+  if (hint.includes("cursor")) return "cursor";
+  return "custom";
+}
+
+export function registerOAuthClient(input: {
+  clientName?: string;
+  redirectUris: string[];
+  tokenEndpointAuthMethod?: string;
+}) {
+  const clientId = `qtly_client_${randomBytes(12).toString("hex")}`;
+  const isPublicClient = input.tokenEndpointAuthMethod === "none";
+  const clientSecret = isPublicClient ? undefined : `qtly_secret_${randomBytes(20).toString("hex")}`;
+
+  return {
+    client_id: clientId,
+    ...(clientSecret ? { client_secret: clientSecret, client_secret_expires_at: 0 } : {}),
+    client_id_issued_at: Math.floor(Date.now() / 1000),
+    client_name: input.clientName || "AI Connector Client",
+    redirect_uris: input.redirectUris,
+    grant_types: ["authorization_code", "refresh_token"],
+    response_types: ["code"],
+    token_endpoint_auth_method: input.tokenEndpointAuthMethod || "client_secret_post",
+    scope: DEFAULT_SCOPES.join(" "),
+  };
+}
+
+export function createOAuthAuthorizationCode(input: {
+  clientId: string;
+  redirectUri: string;
+  codeChallenge?: string;
+  codeChallengeMethod?: string;
+  scope?: string;
+  platform?: string;
+}): string {
+  const payload: SignedOAuthCodePayload = {
+    kind: "oauth_code",
+    clientId: input.clientId,
+    redirectUri: input.redirectUri,
+    codeChallenge: input.codeChallenge,
+    codeChallengeMethod: input.codeChallengeMethod,
+    scope: input.scope?.trim() || DEFAULT_SCOPES.join(" "),
+    platform: input.platform || detectOAuthPlatform(undefined, input.redirectUri),
+    exp: Math.floor(Date.now() / 1000) + OAUTH_CODE_TTL_SECONDS,
+  };
+  return signJsonToken("qtly_code_", payload);
+}
+
+function issueOAuthTokenPair(clientId: string, scope: string, platform: string) {
+  const now = Math.floor(Date.now() / 1000);
+  const accessToken = signJsonToken<SignedOAuthTokenPayload>(OAUTH_ACCESS_PREFIX, {
+    kind: "oauth_access",
+    clientId,
+    scope,
+    platform,
+    exp: now + OAUTH_ACCESS_TTL_SECONDS,
+  });
+  const refreshToken = signJsonToken<SignedOAuthTokenPayload>(OAUTH_REFRESH_PREFIX, {
+    kind: "oauth_refresh",
+    clientId,
+    scope,
+    platform,
+    exp: now + OAUTH_REFRESH_TTL_SECONDS,
+  });
+
+  return {
+    access_token: accessToken,
+    token_type: "Bearer" as const,
+    expires_in: OAUTH_ACCESS_TTL_SECONDS,
+    refresh_token: refreshToken,
+    scope,
+  };
+}
+
+export function exchangeOAuthCodeForTokens(input: {
+  code: string;
+  redirectUri?: string;
+  clientId?: string;
+  codeVerifier?: string;
+}) {
+  const decoded = verifyJsonToken<SignedOAuthCodePayload>(input.code, "qtly_code_");
+  if (!decoded || decoded.kind !== "oauth_code") {
+    return { error: "invalid_grant", error_description: "Invalid or expired authorization code." } as const;
+  }
+
+  if (input.clientId && input.clientId !== decoded.clientId) {
+    return { error: "invalid_grant", error_description: "Client ID mismatch." } as const;
+  }
+
+  if (input.redirectUri && input.redirectUri !== decoded.redirectUri) {
+    return { error: "invalid_grant", error_description: "Redirect URI mismatch." } as const;
+  }
+
+  if (decoded.codeChallenge) {
+    if (!input.codeVerifier) {
+      return { error: "invalid_grant", error_description: "Missing PKCE code_verifier." } as const;
+    }
+    const method = (decoded.codeChallengeMethod || "S256").toUpperCase();
+    const computedChallenge =
+      method === "PLAIN"
+        ? input.codeVerifier
+        : createHash("sha256").update(input.codeVerifier).digest("base64url");
+
+    const a = Buffer.from(computedChallenge, "utf8");
+    const b = Buffer.from(decoded.codeChallenge, "utf8");
+    if (a.length !== b.length || !timingSafeEqual(a, b)) {
+      return { error: "invalid_grant", error_description: "Invalid PKCE code_verifier." } as const;
+    }
+  }
+
+  return issueOAuthTokenPair(decoded.clientId, decoded.scope, decoded.platform);
+}
+
+export function exchangeOAuthRefreshToken(refreshToken: string) {
+  const decoded = verifyJsonToken<SignedOAuthTokenPayload>(refreshToken, OAUTH_REFRESH_PREFIX);
+  if (!decoded || decoded.kind !== "oauth_refresh") {
+    return { error: "invalid_grant", error_description: "Invalid or expired refresh token." } as const;
+  }
+  return issueOAuthTokenPair(decoded.clientId, decoded.scope, decoded.platform);
 }

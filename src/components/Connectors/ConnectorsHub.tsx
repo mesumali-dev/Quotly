@@ -55,6 +55,7 @@ export default function ConnectorsHub({ initialKeys, initialActivities, initialO
     setErrorMessage,
     mcpEndpointUrl,
     openApiSchemaUrl,
+    pluginIconUrl,
     mcpJsonConfig,
     activeGuide,
     handleCreateKey,
@@ -80,15 +81,24 @@ export default function ConnectorsHub({ initialKeys, initialActivities, initialO
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleRefresh}
-            disabled={isRefreshing}
-            className="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-[#F95F07]/10 hover:bg-[#F95F07]/15 text-[#F95F07] px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer disabled:opacity-50"
-          >
-            <RefreshIcon size={13} className={`shrink-0 ${isRefreshing ? "animate-spin" : ""}`} />
-            {isRefreshing ? "Refreshing..." : "Refresh"}
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={pluginIconUrl}
+              download="quotly-plugin-icon.png"
+              className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 bg-[#050403] hover:bg-[#1f1d1b] text-white px-4 py-2 rounded-lg text-xs font-semibold transition-all"
+            >
+              Download PNG Icon (256x256)
+            </a>
+            <button
+              type="button"
+              onClick={handleRefresh}
+              disabled={isRefreshing}
+              className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 bg-[#F95F07]/10 hover:bg-[#F95F07]/15 text-[#F95F07] px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer disabled:opacity-50"
+            >
+              <RefreshIcon size={13} className={`shrink-0 ${isRefreshing ? "animate-spin" : ""}`} />
+              {isRefreshing ? "Refreshing..." : "Refresh"}
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
