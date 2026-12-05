@@ -1,0 +1,44 @@
+import { ChevronRightIcon } from "@/components/common/ui";
+import AddInvoiceForm from "@/components/Invoice/AddInvoiceForm";
+import { computeNextInvoiceNumber, fetchClients, fetchInvoices } from "@/sanity/queries/invoice";
+import { fetchTerms } from "@/sanity/queries/terms";
+import { fetchCompanySettings } from "@/sanity/queries/settings";
+
+export const revalidate = 0;
+
+export default async function AddInvoicePage() {
+  const [clients, invoices, terms, companySettings] = await Promise.all([
+    fetchClients(),
+    fetchInvoices(),
+    fetchTerms(),
+    fetchCompanySettings(),
+  ]);
+  const nextInvoiceNumber = computeNextInvoiceNumber(invoices);
+
+  return (
+    <div className="px-4 pt-2.5 pb-4 sm:px-6 sm:pt-4 sm:pb-6 lg:px-8 lg:pt-5 lg:pb-8 space-y-6 lg:space-y-10 min-h-[calc(100vh-56px)] flex flex-col min-w-0">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+        <div className="flex flex-col gap-1.5">
+          <h2 className="text-lg sm:text-[22px] font-bold tracking-wide text-dark capitalize">Add Invoice</h2>
+          <div className="flex items-center gap-1.5 text-xs text-muted font-medium">
+            <span>Dashboard</span>
+            <ChevronRightIcon size={10} className="text-gray-400 shrink-0" />
+            <span>Invoice</span>
+            <ChevronRightIcon size={10} className="text-gray-400 shrink-0" />
+            <span className="text-dark font-medium">Add Invoice</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex-1 w-full flex flex-col">
+        <AddInvoiceForm
+          clients={clients}
+          nextInvoiceNumber={nextInvoiceNumber}
+          terms={terms}
+          defaultVatPercentage={companySettings?.defaultVatTax ?? 5}
+          defaultCurrency={companySettings?.defaultCurrency || "AED"}
+        />
+      </div>
+    </div>
+  );
+}

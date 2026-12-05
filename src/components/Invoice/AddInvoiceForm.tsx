@@ -1,0 +1,108 @@
+"use client";
+
+import { useCallback, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { SuccessDialog, ErrorDialog, SaveIcon } from "@/components/common/ui";
+import { useInvoiceForm, useClientSuggestions } from "./logic";
+import InvoiceFormFields from "./InvoiceFormFields";
+import { createInvoice } from "@/app/actions/invoice";
+import type { clientsType } from "@/types/clientTypes";
+import type { Term } from "@/sanity/queries/terms";
+
+interface AddInvoiceFormProps {
+  clients: clientsType[];
+  nextInvoiceNumber: string;
+  terms?: Term[];
+  defaultTaxPercentage?: number | string;
+  defaultVatPercentage?: number | string;
+  defaultCurrency?: "AED" | "PKR";
+}
+
+export default function AddInvoiceForm({ clients, nextInvoiceNumber, terms, defaultTaxPercentage, defaultVatPercentage, defaultCurrency }: AddInvoiceFormProps) {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [createdNumber, setCreatedNumber] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const form = useInvoiceForm({ nextInvoiceNumber, defaultTaxPercentage, defaultVatPercentage, defaultCurrency });
+  const { setClientName, setClientCompany, setClientContact, setClientAddress, setClientEmail, resetForm, buildPayload } = form;
+
+  const { filteredSuggestions, filterByName, selectClient, clearSuggestions } = useClientSuggestions({
+    clients,
+    onSelect: (c) => {
+      setClientName(c.clientName);
+      setClientCompany(c.clientType);
+      setClientContact(c.clientPhone);
+      setClientAddress(c.clientAddress);
+      setClientEmail(c.clientEmail || "");
+    },
+  });
+
+  const handleClientNameChange = useCallback(
+    (value: string) => {
+      setClientName(value);
+      filterByName(value);
+    },
+    [setClientName, filterByName],
+  );
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+    const payload = buildPayload();
+    startTransition(async () => {
+      const res = await createInvoice(payload);
+      if (res.success) {
+        setCreatedNumber(payload.invoiceNumber);
+        setShowSuccess(true);
+        resetForm();
+        router.refresh();
+      } else {
+        setErrorMessage(res.message ?? "Failed to save invoice");
+      }
+    });
+  };
+
+  return (
+    <div className="h-full flex flex-col">
+      <form onSubmit={handleSubmit} className="space-y-5 flex-1 flex flex-col">
+        <InvoiceFormFields form={form} filteredSuggestions={filteredSuggestions} onClientNameChange={handleClientNameChange} onSelectSuggestion={selectClient} onClearSuggestions={clearSuggestions} terms={terms} />
+
+        <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
+          <div className="flex items-center gap-3 w-full sm:w-auto">
+            <button type="button" onClick={() => router.push("/ManageInvoices")} className="flex-1 sm:flex-initial px-6 py-2 bg-white border border-gray-200 text-dark rounded text-xs font-medium capitalize tracking-wider hover:bg-gray-50 transition-all cursor-pointer inline-flex items-center justify-center">
+              Cancel
+            </button>
+            <button type="button" onClick={resetForm} className="flex-1 sm:flex-initial px-6 py-2 bg-primary/10 text-primary rounded text-xs font-medium capitalize tracking-wider hover:bg-primary/20 transition-all cursor-pointer inline-flex items-center justify-center">
+              Reset
+            </button>
+          </div>
+          <button type="submit" disabled={isPending} className="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary text-white py-2.5 px-5 rounded hover:brightness-110 transition-all duration-150 text-xs font-medium capitalize tracking-wider disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed cursor-pointer">
+            <SaveIcon size={16} />
+            {isPending ? "Saving..." : "Save Invoice"}
+          </button>
+        </div>
+      </form>
+
+      {showSuccess && (
+        <SuccessDialog
+          title="Invoice Created"
+          message={`Invoice ${createdNumber || ""} has been created successfully.`}
+          confirmText="View Invoice"
+          cancelText="Close"
+          onClose={() => {
+            setShowSuccess(false);
+            setCreatedNumber(null);
+          }}
+          onView={() => {
+            setShowSuccess(false);
+            setCreatedNumber(null);
+            router.push("/ManageInvoices");
+          }}
+        />
+      )}
+      {errorMessage && <ErrorDialog title="Save Failed" message={errorMessage} onClose={() => setErrorMessage(null)} />}
+    </div>
+  );
+}
