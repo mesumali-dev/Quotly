@@ -21,7 +21,7 @@ export default function Dashboard({ viewModel }: DashboardProps) {
     <div className="px-4 pt-2.5 pb-4 sm:px-6 sm:pt-4 sm:pb-6 lg:px-8 lg:pt-5 lg:pb-8 space-y-6 lg:space-y-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
         <div className="flex flex-col gap-1">
-          <h2 className="text-lg sm:text-[22px] font-bold tracking-wide text-dark capitalize">Dashboard Overview</h2>
+          <h2 className="text-lg sm:text-[22px] font-bold tracking-wide text-[#050403] capitalize">Dashboard Overview</h2>
           <p className="text-xs text-muted font-medium">Last updated: {lastUpdated}</p>
         </div>
 

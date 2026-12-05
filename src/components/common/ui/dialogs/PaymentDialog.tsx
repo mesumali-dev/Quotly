@@ -14,7 +14,7 @@ interface PaymentDialogProps {
 
 const PAYMENT_MODES = ["Cash", "Bank Transfer", "Cheque", "Online"] as const;
 
-export default function PaymentDialog({ invoiceNumber, pendingAmount, currency = "AED", onCancel, onSave, loading = false }: PaymentDialogProps) {
+export default function PaymentDialog({ invoiceNumber, pendingAmount, currency = "PKR", onCancel, onSave, loading = false }: PaymentDialogProps) {
   const [receivedAmount, setReceivedAmount] = useState("");
   const [paymentMode, setPaymentMode] = useState<(typeof PAYMENT_MODES)[number]>("Cash");
   const [error, setError] = useState("");

@@ -22,9 +22,9 @@ export default function AddSlipLoading() {
       <div className="flex-1 w-full flex flex-col">
         <div className="space-y-5 flex-1 flex flex-col">
           {/* Card 1: Slip Details (3-col) */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 space-y-6">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-6">
             <div className="flex items-center gap-2.5 pb-4 border-b border-gray-100">
-              <div className="w-5 h-5 rounded bg-slate-100 animate-pulse shrink-0" />
+              <div className="w-8 h-8 rounded-lg bg-[#F95F07]/10 animate-pulse shrink-0" />
               <div className="w-28 h-4 rounded bg-slate-100 animate-pulse" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -38,9 +38,9 @@ export default function AddSlipLoading() {
           </div>
 
           {/* Card 2: Payer Details (2-col) */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 space-y-6">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-6">
             <div className="flex items-center gap-2.5 pb-4 border-b border-gray-100">
-              <div className="w-5 h-5 rounded bg-slate-100 animate-pulse shrink-0" />
+              <div className="w-8 h-8 rounded-lg bg-[#F95F07]/10 animate-pulse shrink-0" />
               <div className="w-28 h-4 rounded bg-slate-100 animate-pulse" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -54,9 +54,9 @@ export default function AddSlipLoading() {
           </div>
 
           {/* Card 3: Payment Details (6-col) */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 space-y-6">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-6">
             <div className="flex items-center gap-2.5 pb-4 border-b border-gray-100">
-              <div className="w-5 h-5 rounded bg-slate-100 animate-pulse shrink-0" />
+              <div className="w-8 h-8 rounded-lg bg-[#F95F07]/10 animate-pulse shrink-0" />
               <div className="w-32 h-4 rounded bg-slate-100 animate-pulse" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
@@ -70,21 +70,21 @@ export default function AddSlipLoading() {
           </div>
 
           {/* Card 4: Payment Purpose */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 space-y-6">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-6">
             <div className="flex items-center gap-2.5 pb-4 border-b border-gray-100">
-              <div className="w-5 h-5 rounded bg-slate-100 animate-pulse shrink-0" />
+              <div className="w-8 h-8 rounded-lg bg-[#F95F07]/10 animate-pulse shrink-0" />
               <div className="w-32 h-4 rounded bg-slate-100 animate-pulse" />
             </div>
             <div className="w-full h-24 rounded bg-slate-50 animate-pulse" />
           </div>
 
           {/* Action Bar */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <div className="flex-1 sm:w-20 h-9 rounded bg-slate-100 animate-pulse" />
-              <div className="flex-1 sm:w-20 h-9 rounded bg-primary/15 animate-pulse" />
+              <div className="flex-1 sm:w-20 h-9 rounded bg-[#F95F07]/15 animate-pulse" />
             </div>
-            <div className="w-full sm:w-44 h-10 rounded bg-primary/20 animate-pulse" />
+            <div className="w-full sm:w-44 h-10 rounded bg-[#F95F07]/20 animate-pulse" />
           </div>
         </div>
       </div>

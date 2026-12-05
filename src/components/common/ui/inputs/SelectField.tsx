@@ -1,6 +1,6 @@
 import type { ChangeEvent } from "react";
 
-type FocusColor = "primary" | "blue";
+type FocusColor = "primary" | "blue" | "orange";
 
 export interface SelectOption {
   value: string | number;
@@ -30,7 +30,7 @@ export default function SelectField({ id, label, options, placeholder, value, on
         </label>
       )}
       <div className="relative">
-        <select id={id} name={id} multiple={multiple} disabled={disabled} onChange={onChange} value={value} className={`w-full pl-3 pr-9 py-2 rounded bg-white border border-gray-200 text-dark text-sm font-normal tracking-wide transition-all duration-150 focus:outline-none appearance-none cursor-pointer ${focusColor === "blue" ? "focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20" : "focus:border-primary"} ${className}`}>
+        <select id={id} name={id} multiple={multiple} disabled={disabled} onChange={onChange} value={value} className={`w-full pl-3 pr-9 py-2 rounded bg-white border border-gray-200 text-dark text-sm font-normal tracking-wide transition-all duration-150 focus:outline-none appearance-none cursor-pointer ${focusColor === "blue" ? "focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20" : focusColor === "orange" ? "focus:border-[#F95F07] focus:ring-1 focus:ring-[#F95F07]/20" : "focus:border-primary"} ${className}`}>
           {placeholder && !multiple && (
             <option value="" disabled className="text-gray-400">
               {placeholder}

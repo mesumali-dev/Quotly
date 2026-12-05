@@ -23,7 +23,7 @@ export default function ManageInvoicesLoading() {
       <div className="flex-1 w-full flex flex-col">
         <div className="relative space-y-6">
           {/* Filter Bar */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm px-4 sm:px-6 py-4 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] px-4 sm:px-6 py-4 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
             <div className="w-40 h-4 rounded bg-slate-100 animate-pulse" />
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
               <div className="grid grid-cols-2 gap-3 w-full sm:flex sm:flex-row sm:items-center sm:w-auto">
@@ -36,12 +36,12 @@ export default function ManageInvoicesLoading() {
                   <div className="w-full sm:w-[130px] h-9 rounded bg-slate-100 animate-pulse" />
                 </div>
               </div>
-              <div className="w-full sm:w-24 h-9 rounded bg-primary/15 animate-pulse" />
+              <div className="w-full sm:w-24 h-9 rounded-lg bg-[#F95F07]/15 animate-pulse" />
             </div>
           </div>
 
           {/* Table Card */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm overflow-hidden pt-4">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden pt-4">
             {/* Desktop View */}
             <div className="hidden md:block w-full overflow-x-auto">
               <div className="min-w-[800px] w-full">
@@ -65,7 +65,7 @@ export default function ManageInvoicesLoading() {
                       <div className="w-3.5 h-3.5 rounded bg-slate-100 animate-pulse" />
                       <div className="w-3.5 h-3.5 rounded bg-slate-100 animate-pulse" />
                     </div>
-                    <div className="w-20 h-7 rounded bg-primary/10 animate-pulse" />
+                    <div className="w-20 h-7 rounded-lg bg-[#F95F07]/10 animate-pulse" />
                   </div>
                 ))}
               </div>
@@ -78,7 +78,7 @@ export default function ManageInvoicesLoading() {
                   <div className="flex justify-between items-start">
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-1.5">
-                        <div className="w-16 h-3 rounded bg-primary/10 animate-pulse" />
+                        <div className="w-16 h-3 rounded bg-[#F95F07]/10 animate-pulse" />
                         <div className="w-14 h-3 rounded bg-slate-100 animate-pulse" />
                       </div>
                       <div className="w-32 h-4 rounded bg-slate-100 animate-pulse" />
@@ -102,7 +102,7 @@ export default function ManageInvoicesLoading() {
                       <div className="w-8 h-8 rounded-lg bg-slate-100 animate-pulse" />
                       <div className="w-8 h-8 rounded-lg bg-slate-100 animate-pulse" />
                     </div>
-                    <div className="w-24 h-9 rounded-lg bg-primary/15 animate-pulse" />
+                    <div className="w-24 h-9 rounded-lg bg-[#F95F07]/15 animate-pulse" />
                   </div>
                 </div>
               ))}

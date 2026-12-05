@@ -9,7 +9,7 @@ function CustomTooltip({ active, payload, label }: TooltipContentProps<number, s
   if (!active || !payload || payload.length === 0) return null;
 
   return (
-    <div className="bg-slate-900/95 backdrop-blur-md border border-slate-800 p-3.5 rounded-xl shadow-[0_12px_24px_rgba(0,0,0,0.15)] text-white">
+    <div className="bg-[#050403]/95 backdrop-blur-md border border-neutral-800 p-3.5 rounded-xl shadow-[0_12px_24px_rgba(0,0,0,0.15)] text-white">
       <p className="text-[10px] text-slate-400 font-semibold mb-2 uppercase tracking-wider">{String(label ?? "")}</p>
       <div className="space-y-1.5">
         {payload.map((entry, index) => {
@@ -21,7 +21,7 @@ function CustomTooltip({ active, payload, label }: TooltipContentProps<number, s
                 <span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: color }} />
                 {entry.name}
               </span>
-              <span className="text-xs font-bold font-mono">{value.toLocaleString()} AED</span>
+              <span className="text-xs font-bold font-mono">{value.toLocaleString()} PKR</span>
             </div>
           );
         })}
@@ -40,16 +40,16 @@ export default function FinancialChartSection({ chartData }: FinancialChartSecti
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <div className="flex items-center gap-2">
-            <h3 className="text-base sm:text-lg font-bold text-dark tracking-wide capitalize">Financial Overview</h3>
+            <h3 className="text-base sm:text-lg font-bold text-[#050403] tracking-wide capitalize">Financial Overview</h3>
           </div>
 
           <div className="flex items-center gap-5 mt-2">
             <div className="flex items-center gap-2">
               <div className="relative flex items-center w-6">
-                <div className="w-full h-0.5 bg-primary rounded-full" />
-                <span className="absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-primary border-2 border-white shadow-sm" />
+                <div className="w-full h-0.5 bg-[#F95F07] rounded-full" />
+                <span className="absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#F95F07] border-2 border-white shadow-sm" />
               </div>
-              <span className="text-xs font-medium">Quotations</span>
+              <span className="text-xs font-medium text-[#050403]/80">Quotations</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="relative flex items-center w-6">
@@ -83,7 +83,7 @@ export default function FinancialChartSection({ chartData }: FinancialChartSecti
             <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: "#64748B", fontSize: 11, fontWeight: 500 }} dy={10} />
             <YAxis axisLine={false} tickLine={false} tick={{ fill: "#64748B", fontSize: 11, fontWeight: 500 }} tickFormatter={(val) => (val >= 1000 ? `${(val / 1000).toFixed(0)}k` : String(val))} dx={-5} />
             <Tooltip content={(props) => <CustomTooltip {...(props as TooltipContentProps<number, string>)} />} cursor={{ stroke: "#E2E8F0", strokeWidth: 1.2, strokeDasharray: "4 4" }} />
-            <Line type="monotone" dataKey="quotations" stroke="#b3802b" strokeWidth={3} dot={{ fill: "#fff", stroke: "#b3802b", strokeWidth: 2, r: 4 }} activeDot={{ r: 6, stroke: "#fff", strokeWidth: 2, fill: "#b3802b" }} name="Quotations" />
+            <Line type="monotone" dataKey="quotations" stroke="#F95F07" strokeWidth={3} dot={{ fill: "#fff", stroke: "#F95F07", strokeWidth: 2, r: 4 }} activeDot={{ r: 6, stroke: "#fff", strokeWidth: 2, fill: "#F95F07" }} name="Quotations" />
             <Line type="monotone" dataKey="slips" stroke="#84cc16" strokeWidth={3} dot={{ fill: "#fff", stroke: "#84cc16", strokeWidth: 2, r: 4 }} activeDot={{ r: 6, stroke: "#fff", strokeWidth: 2, fill: "#84cc16" }} name="Slips" />
             <Line type="monotone" dataKey="invoices" stroke="#a855f7" strokeWidth={3} dot={{ fill: "#fff", stroke: "#a855f7", strokeWidth: 2, r: 4 }} activeDot={{ r: 6, stroke: "#fff", strokeWidth: 2, fill: "#a855f7" }} name="Invoices" />
           </LineChart>

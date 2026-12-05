@@ -44,9 +44,9 @@ export default function PeriodSelector({ selectedPeriod, dateRangeText }: Period
           {/* Dropdown Menu */}
           <div className="absolute right-0 mt-2 w-48 bg-white border border-slate-100 rounded-xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.08)] py-1.5 z-50 animate-fadeIn">
             {PERIODS.map((period) => (
-              <button key={period} onClick={() => handlePeriodChange(period)} className={`w-full text-left px-4 py-2 text-xs font-medium transition-colors flex items-center justify-between cursor-pointer ${selectedPeriod === period ? "text-primary bg-primary/5 font-bold" : "text-slate-600 hover:bg-slate-50"}`}>
+              <button key={period} onClick={() => handlePeriodChange(period)} className={`w-full text-left px-4 py-2 text-xs font-medium transition-colors flex items-center justify-between cursor-pointer ${selectedPeriod === period ? "text-[#050403] bg-[#F95F07]/10 font-bold" : "text-slate-600 hover:bg-slate-50"}`}>
                 <span>{period} Months</span>
-                {selectedPeriod === period && <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>}
+                {selectedPeriod === period && <span className="w-1.5 h-1.5 rounded-full bg-[#F95F07]"></span>}
               </button>
             ))}
           </div>

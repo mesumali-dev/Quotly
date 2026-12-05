@@ -57,9 +57,9 @@ const Navbar = ({ toggleSidebar }: NavbarProps) => {
 
           <ProfileDropdown
             user={{
-              full_name: "AL Jabal Technical Services",
+              full_name: "Quotly",
               role_name: "Administrator",
-              email: "info@aljabaltech.com",
+              email: "info@quotly.ai",
             }}
             logout={handleLogout}
           />

@@ -26,7 +26,7 @@ export default function AddInvoiceLoading() {
             {/* Left Column */}
             <div className="lg:col-span-8 space-y-5">
               {/* Card 1: Invoice Information */}
-              <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 space-y-6">
+              <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-6">
                 <div className="flex items-center gap-2.5 pb-4 border-b border-gray-100">
                   <div className="w-5 h-5 rounded bg-slate-100 animate-pulse shrink-0" />
                   <div className="w-44 h-4 rounded bg-slate-100 animate-pulse" />
@@ -42,7 +42,7 @@ export default function AddInvoiceLoading() {
               </div>
 
               {/* Card 2: Client Details */}
-              <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 space-y-6">
+              <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-6">
                 <div className="flex items-center gap-2.5 pb-4 border-b border-gray-100">
                   <div className="w-5 h-5 rounded bg-slate-100 animate-pulse shrink-0" />
                   <div className="w-32 h-4 rounded bg-slate-100 animate-pulse" />
@@ -58,7 +58,7 @@ export default function AddInvoiceLoading() {
               </div>
 
               {/* Card 3: Item Details */}
-              <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 space-y-6">
+              <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-6">
                 <div className="flex items-center gap-2.5">
                   <div className="w-5 h-5 rounded bg-slate-100 animate-pulse shrink-0" />
                   <div className="w-28 h-4 rounded bg-slate-100 animate-pulse" />
@@ -103,7 +103,7 @@ export default function AddInvoiceLoading() {
             {/* Right Column */}
             <div className="lg:col-span-4 space-y-5">
               {/* Summary Card */}
-              <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 space-y-5">
+              <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-5">
                 <div className="flex items-center justify-between">
                   <div className="w-20 h-3 rounded bg-slate-100 animate-pulse" />
                   <div className="w-24 h-3 rounded bg-slate-100 animate-pulse" />
@@ -118,7 +118,7 @@ export default function AddInvoiceLoading() {
                 <hr className="border-gray-100" />
                 <div className="flex items-center justify-between">
                   <div className="w-24 h-4 rounded bg-slate-100 animate-pulse" />
-                  <div className="w-28 h-5 rounded bg-primary/15 animate-pulse" />
+                  <div className="w-28 h-5 rounded bg-[#F95F07]/15 animate-pulse" />
                 </div>
                 <div className="bg-gray-50/80 border border-gray-100 rounded-lg p-3.5 space-y-2">
                   <div className="w-28 h-3 rounded bg-slate-100 animate-pulse" />
@@ -128,7 +128,7 @@ export default function AddInvoiceLoading() {
               </div>
 
               {/* Terms & Conditions Card */}
-              <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 space-y-5">
+              <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-5">
                 <div className="pb-4 border-b border-gray-100">
                   <div className="w-40 h-4 rounded bg-slate-100 animate-pulse" />
                 </div>
@@ -145,12 +145,12 @@ export default function AddInvoiceLoading() {
           </div>
 
           {/* Action Bar */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
             <div className="flex items-center gap-3 w-full sm:w-auto">
-              <div className="flex-1 sm:w-20 h-9 rounded bg-slate-100 animate-pulse" />
-              <div className="flex-1 sm:w-20 h-9 rounded bg-primary/15 animate-pulse" />
+              <div className="flex-1 sm:w-20 h-9 rounded-lg bg-slate-100 animate-pulse" />
+              <div className="flex-1 sm:w-20 h-9 rounded-lg bg-[#F95F07]/15 animate-pulse" />
             </div>
-            <div className="w-full sm:w-40 h-10 rounded bg-primary/20 animate-pulse" />
+            <div className="w-full sm:w-40 h-10 rounded-lg bg-[#F95F07]/20 animate-pulse" />
           </div>
         </div>
       </div>

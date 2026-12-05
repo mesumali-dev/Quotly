@@ -22,9 +22,9 @@ export default function TermsConditionsLoading() {
       <div className="flex-1 w-full flex flex-col">
         <div className="w-full flex flex-col gap-6 lg:gap-10">
           {/* Form Card */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 space-y-6">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-6">
             <div className="flex items-center gap-2.5 pb-4 border-b border-gray-100 mb-6">
-              <div className="w-5 h-5 rounded bg-slate-100 animate-pulse shrink-0" />
+              <div className="w-8 h-8 rounded-lg bg-[#F95F07]/10 animate-pulse shrink-0" />
               <div className="w-48 h-4 rounded bg-slate-100 animate-pulse" />
             </div>
             <div className="space-y-6">
@@ -43,15 +43,15 @@ export default function TermsConditionsLoading() {
                 <div className="w-full h-40 rounded bg-slate-50 animate-pulse" />
               </div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
-                <div className="w-full sm:w-32 h-10 rounded bg-primary/20 animate-pulse" />
+                <div className="w-full sm:w-32 h-10 rounded bg-[#F95F07]/20 animate-pulse" />
               </div>
             </div>
           </div>
 
           {/* Overview Bar */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm px-4 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] px-4 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
             <div className="w-48 h-4 rounded bg-slate-100 animate-pulse mx-auto sm:mx-0" />
-            <div className="w-24 h-6 rounded-full bg-primary/15 animate-pulse mx-auto sm:mx-0" />
+            <div className="w-24 h-6 rounded-full bg-[#F95F07]/15 animate-pulse mx-auto sm:mx-0" />
           </div>
 
           {/* List Card Skeletons */}
@@ -60,7 +60,7 @@ export default function TermsConditionsLoading() {
               <div key={i} className="bg-white border border-gray-100 rounded-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.02)] space-y-4">
                 <div className="flex items-start justify-between">
                   <div className="flex gap-4 flex-1">
-                    <div className="w-9 h-9 rounded-full bg-primary/10 animate-pulse shrink-0" />
+                    <div className="w-9 h-9 rounded-full bg-[#F95F07]/10 animate-pulse shrink-0" />
                     <div className="space-y-2 flex-1">
                       <div className="w-40 h-4 rounded bg-slate-100 animate-pulse" />
                       <div className="w-full max-w-3xl h-3 rounded bg-slate-100 animate-pulse" />

@@ -97,7 +97,7 @@ export default function TermsConditionsContainer({ initialTerms }: TermsConditio
           font-weight: 700;
           margin-top: 0.6rem;
           margin-bottom: 0.2rem;
-          color: #1c1c1c;
+          color: #050403;
         }
         :global(.term-content p) {
           margin-bottom: 0.35rem;
@@ -122,7 +122,7 @@ export default function TermsConditionsContainer({ initialTerms }: TermsConditio
           font-size: 0.8rem;
         }
         :global(.term-content a) {
-          color: var(--color-primary);
+          color: #F95F07;
           text-decoration: underline;
         }
         :global(.term-content hr) {

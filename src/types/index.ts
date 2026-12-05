@@ -7,11 +7,9 @@ export * from "./slip";
 export * from "./client";
 export * from "./terms";
 export * from "./settings";
-export * from "./purchaseOrder";
 export * from "./clientTypes";
 export * from "./settingsTypes";
 export * from "./slipTypes";
-export * from "./purchaseOrderTypes";
 
 export type { InvoiceTypes, InvoiceItem, InvoicePDFProps } from "./invoiceTypes";
 

@@ -24,7 +24,7 @@ export async function saveCompanySettings(payload: CompanySettingsPayload): Prom
       address: payload.address,
       secondaryAddress: payload.secondaryAddress,
       defaultVatTax: payload.defaultVatTax !== undefined ? Number(payload.defaultVatTax) : 5,
-      defaultCurrency: payload.defaultCurrency || "AED",
+      defaultCurrency: payload.defaultCurrency || "PKR",
     });
     for (const path of REVALIDATE_PATHS) revalidatePath(path);
     return { success: true, message: "Settings saved successfully", data: result };

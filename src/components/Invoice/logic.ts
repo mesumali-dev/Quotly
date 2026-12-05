@@ -369,7 +369,7 @@ interface UseInvoiceFormOptions {
 export function useInvoiceForm({ initial, nextInvoiceNumber, defaultTaxPercentage, defaultVatPercentage, defaultCurrency }: UseInvoiceFormOptions = {}) {
   const [invoiceHeading, setInvoiceHeading] = useState(initial?.invoiceHeading ?? "");
   const [invoiceNumber, setInvoiceNumber] = useState(initial?.invoiceNumber ?? nextInvoiceNumber ?? "INV-0001");
-  const [currency, setCurrency] = useState<"AED" | "PKR">(initial?.currency ?? defaultCurrency ?? "AED");
+  const [currency, setCurrency] = useState<"AED" | "PKR">(initial?.currency ?? defaultCurrency ?? "PKR");
   const [issueDate, setIssueDate] = useState(initial?.issueDate ?? todayISO());
   const [validTill, setValidTill] = useState(initial?.validTill ?? todayISO());
 
@@ -435,7 +435,7 @@ export function useInvoiceForm({ initial, nextInvoiceNumber, defaultTaxPercentag
 
   const resetForm = useCallback(() => {
     setInvoiceHeading("");
-    setCurrency(defaultCurrency ?? "AED");
+    setCurrency(defaultCurrency ?? "PKR");
     setIssueDate(todayISO());
     setValidTill(todayISO());
     setClientName("");

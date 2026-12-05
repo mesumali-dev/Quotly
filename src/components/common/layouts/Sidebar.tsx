@@ -3,7 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import Image from "next/image";
-import { HomeIcon, FilePlusIcon, EditIcon, UserPlusIcon, UsersIcon, FileTextIcon } from "@/components/common/ui/icons";
+import Link from "next/link";
+import { HomeIcon, EditIcon, UsersIcon, FileTextIcon } from "@/components/common/ui/icons";
 
 import SidebarItem from "./sections/SidebarItem";
 import SidebarDropdown from "./sections/SidebarDropdown";
@@ -36,17 +37,18 @@ function Sidebar({ isOpen }: SidebarProps) {
   return (
     <nav className={`fixed left-0 top-0 z-50 h-screen max-h-screen w-60 transform bg-white border-r border-gray-100 transition-transform duration-300 ease-in-out flex flex-col ${isOpen ? "translate-x-0" : "-translate-x-full"}`} aria-label="Sidebar Navigation">
       {/* Branding Logo Header */}
-      <div className="flex flex-col items-center justify-center pt-8 pb-6 border-b border-gray-100 shrink-0">
-        <Image src="/logo.svg" alt="AL Jabal Technical Services Logo" width={150} height={150} className="object-contain transition-transform hover:scale-105" priority />
-
+      <div className="flex items-center justify-center h-15 px-5 border-b border-gray-100 shrink-0">
+        <Link href="/Dashboard" aria-label="Quotly Dashboard" className="flex items-center justify-center">
+          <Image src="/logo.svg" alt="Quotly Logo" width={136} height={34} className="w-34 h-auto object-contain transition-transform duration-200 hover:scale-[1.03]" priority />
+        </Link>
       </div>
 
       {/* Scrollable Menu Items */}
-      <div className="flex-1 overflow-y-auto py-5 px-2">
+      <div className="flex-1 overflow-y-auto py-4 px-2">
         <div className="flex flex-col gap-2">
           {/* "Main" Category Label only for the Dashboard link */}
-          <div className="flex flex-col gap-1 mb-2">
-            <p className="px-3 text-[11.5px] font-medium uppercase text-gray-400">Main</p>
+          <div className="flex flex-col gap-1 mb-1">
+            <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Main</p>
             <SidebarItem label="Dashboard" icon={HomeIcon} href="/Dashboard" isActive={pathname === "/Dashboard"} />
           </div>
 
@@ -65,14 +67,6 @@ function Sidebar({ isOpen }: SidebarProps) {
             items={[
               { label: "Add Invoice", href: "/AddInvoice" },
               { label: "Manage Invoices", href: "/ManageInvoices" },
-            ]}
-          />
-          <SidebarDropdown
-            label="Purchase Order"
-            icon={FilePlusIcon}
-            items={[
-              { label: "Create PO", href: "/AddPurchaseOrder" },
-              { label: "Manage POs", href: "/ManagePurchaseOrders" },
             ]}
           />
           <SidebarDropdown

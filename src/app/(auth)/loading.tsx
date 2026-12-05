@@ -1,87 +1,54 @@
 export default function AuthLoading() {
   return (
-    <div className="min-h-screen flex flex-col md:flex-row font-sans overflow-hidden relative bg-gray-50">
-      <div className="absolute inset-0 bg-gray-50/70 opacity-100 pointer-events-none z-0" />
-
-      {/* ── Left: Branding Skeleton ── */}
-      <div className="relative z-10 hidden md:flex w-full md:w-[50%] lg:w-[55%] flex-col items-center justify-center p-8 md:p-14 lg:p-20 border-r border-white/30">
-        <div className="flex flex-col items-center text-center">
-          {/* Logo */}
-          <div className="w-48 h-48 rounded-2xl bg-slate-100 animate-pulse mb-3" />
-          {/* Brand text */}
-          <div className="w-56 h-8 rounded bg-slate-100 animate-pulse" />
-          {/* Divider */}
-          <div className="flex items-center justify-center gap-2 mt-3 mb-8">
-            <div className="w-12 h-[2px] bg-slate-100 rounded-full animate-pulse" />
-            <div className="w-1 h-1 bg-slate-100 rounded-full animate-pulse" />
+    <div className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F9FAFA]">
+      {/* Left: Branding Skeleton */}
+      <div className="hidden lg:flex lg:w-[50%] min-h-screen flex-col justify-between bg-[#FAF9F7] border-r border-slate-200/70 p-12 xl:p-16">
+        <div className="w-40 h-10 rounded-lg bg-slate-200/70 animate-pulse" />
+        <div className="max-w-md space-y-5">
+          <div className="w-44 h-6 rounded-full bg-[#F95F07]/15 animate-pulse" />
+          <div className="space-y-2.5">
+            <div className="w-72 h-9 rounded-lg bg-slate-200/70 animate-pulse" />
+            <div className="w-56 h-9 rounded-lg bg-[#F95F07]/15 animate-pulse" />
           </div>
-          {/* Tagline */}
-          <div className="w-64 h-4 rounded bg-slate-100 animate-pulse mb-2" />
-          <div className="w-72 h-3 rounded bg-slate-50 animate-pulse mb-1" />
-          <div className="w-56 h-3 rounded bg-slate-50 animate-pulse" />
+          <div className="w-80 h-4 rounded bg-slate-200/60 animate-pulse" />
+          <div className="flex gap-2.5 pt-1">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="w-28 h-8 rounded-lg bg-white border border-slate-200/70 animate-pulse" />
+            ))}
+          </div>
+        </div>
+        <div className="w-full flex justify-between">
+          <div className="w-28 h-3 rounded bg-slate-200/60 animate-pulse" />
+          <div className="w-36 h-3 rounded bg-slate-200/60 animate-pulse" />
         </div>
       </div>
 
-      {/* ── Right: Login Card Skeleton ── */}
-      <div className="relative z-10 w-full md:w-[50%] lg:w-[45%] flex items-center justify-center p-6 sm:p-10 md:p-14">
-        <div className="w-full max-w-[420px] bg-white rounded-xl border border-gray-100 shadow-[0_10px_35px_-10px_rgba(0,0,0,0.04)] p-8 sm:p-10 flex flex-col justify-center">
-          {/* Mobile logo header */}
-          <div className="flex md:hidden items-center gap-3 mb-8 pb-4 border-b border-gray-100">
-            <div className="w-8 h-8 rounded bg-slate-100 animate-pulse" />
-            <div className="w-28 h-4 rounded bg-slate-100 animate-pulse" />
+      {/* Right: Login Card Skeleton */}
+      <div className="w-full lg:w-[50%] flex-1 flex items-center justify-center p-5 sm:p-8 lg:p-12 min-h-screen">
+        <div className="w-full max-w-105 bg-white rounded-2xl border border-slate-200/80 shadow-[0_14px_40px_-12px_rgba(5,4,3,0.08)] p-6 sm:p-9 space-y-6">
+          <div className="flex lg:hidden justify-center pb-5 border-b border-slate-100">
+            <div className="w-36 h-9 rounded-lg bg-slate-100 animate-pulse" />
           </div>
-
-          {/* Greeting */}
-          <div className="mb-6 flex flex-col items-center">
-            <div className="w-40 h-6 rounded bg-slate-100 animate-pulse" />
-            <div className="w-10 h-[3px] rounded-full bg-slate-100 animate-pulse mt-2 mb-3" />
-            <div className="w-48 h-3 rounded bg-slate-50 animate-pulse" />
+          <div className="space-y-2.5">
+            <div className="w-40 h-7 rounded bg-slate-100 animate-pulse" />
+            <div className="w-9 h-0.5 rounded-full bg-[#F95F07]/40 animate-pulse" />
+            <div className="w-52 h-3.5 rounded bg-slate-100 animate-pulse" />
           </div>
-
-          {/* Form fields */}
           <div className="space-y-4">
             {[0, 1].map((i) => (
               <div key={i} className="space-y-1.5">
-                <div className="w-20 h-3 rounded bg-slate-100 animate-pulse ml-0.5" />
+                <div className="w-28 h-3 rounded bg-slate-100 animate-pulse" />
                 <div className="w-full h-11 rounded-lg bg-slate-100 animate-pulse" />
               </div>
             ))}
           </div>
-
-          {/* Remember/forgot row */}
-          <div className="flex items-center justify-between pt-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-4 h-4 rounded bg-slate-100 animate-pulse" />
-              <div className="w-24 h-3 rounded bg-slate-100 animate-pulse" />
-            </div>
-            <div className="w-28 h-3 rounded bg-slate-100 animate-pulse" />
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 rounded bg-slate-100 animate-pulse" />
+            <div className="w-24 h-3 rounded bg-slate-100 animate-pulse" />
           </div>
-
-          {/* Submit button */}
-          <div className="pt-3">
-            <div className="w-full h-11 rounded-lg bg-primary/20 animate-pulse" />
-          </div>
-
-          {/* Divider */}
-          <div className="flex items-center gap-3 my-4">
-            <div className="flex-1 h-px bg-gray-200" />
-            <div className="w-4 h-3 rounded bg-slate-100 animate-pulse" />
-            <div className="flex-1 h-px bg-gray-200" />
-          </div>
-
-          {/* Google button */}
-          <div className="w-full h-10 rounded-lg bg-slate-100 animate-pulse" />
-
-          {/* Footer trust */}
-          <div className="mt-8 pt-5 border-t border-gray-100 flex items-center justify-center gap-2">
-            <div className="flex-1 h-px bg-gray-200 max-w-[40px]" />
-            <div className="w-3.5 h-3.5 rounded bg-slate-100 animate-pulse" />
-            <div className="w-12 h-3 rounded bg-slate-100 animate-pulse" />
-            <span className="w-1 h-1 rounded-full bg-gray-300 inline-block" />
-            <div className="w-12 h-3 rounded bg-slate-100 animate-pulse" />
-            <span className="w-1 h-1 rounded-full bg-gray-300 inline-block" />
-            <div className="w-12 h-3 rounded bg-slate-100 animate-pulse" />
-            <div className="flex-1 h-px bg-gray-200 max-w-[40px]" />
+          <div className="w-full h-11 rounded-lg bg-[#F95F07]/25 animate-pulse" />
+          <div className="pt-4 border-t border-slate-100 flex justify-center">
+            <div className="w-48 h-3 rounded bg-slate-100 animate-pulse" />
           </div>
         </div>
       </div>

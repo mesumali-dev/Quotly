@@ -22,13 +22,13 @@ export default function ManageClientsLoading() {
       <div className="flex-1 w-full flex flex-col">
         <div className="relative space-y-6">
           {/* Overview Bar */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm px-4 sm:px-6 py-4 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] px-4 sm:px-6 py-4 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
             <div className="w-32 h-4 rounded bg-slate-100 animate-pulse mx-auto md:mx-0" />
-            <div className="w-24 h-9 rounded bg-primary/15 animate-pulse" />
+            <div className="w-24 h-9 rounded bg-[#F95F07]/15 animate-pulse" />
           </div>
 
           {/* Table Card */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm overflow-hidden pt-4">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden pt-4">
             {/* Desktop View */}
             <div className="hidden lg:block overflow-x-auto">
               <div className="min-w-[800px] w-full">

@@ -12,8 +12,8 @@ function convertHelper(n: number): string {
   return convertHelper(Math.floor(n / 1000000000)) + " Billion" + (n % 1000000000 !== 0 ? " " + convertHelper(n % 1000000000) : "");
 }
 
-export function numberToWords(num: number, currency: string = "AED"): string {
-  const curr = (currency || "AED").toUpperCase();
+export function numberToWords(num: number, currency: string = "PKR"): string {
+  const curr = (currency || "PKR").toUpperCase();
   if (num === 0) return `Zero ${curr} only`;
 
   const parts = num.toFixed(2).split(".");

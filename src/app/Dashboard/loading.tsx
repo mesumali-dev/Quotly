@@ -15,7 +15,7 @@ export default function DashboardLoading() {
 
       {/* ── Stat Cards (4 cards) ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        {[{ color: "bg-primary/8" }, { color: "bg-lime-500/8" }, { color: "bg-purple-500/8" }, { color: "bg-blue-500/8" }].map((card, i) => (
+        {[{ color: "bg-[#F95F07]/10" }, { color: "bg-lime-500/8" }, { color: "bg-purple-500/8" }, { color: "bg-blue-500/8" }].map((card, i) => (
           <div key={i} className="bg-white rounded-lg p-4 sm:p-6 flex items-center justify-between shadow-[0_8px_24px_rgba(0,0,0,0.04)] border border-slate-100/40">
             <div className="flex items-center gap-3 sm:gap-4">
               <div className={`w-10 h-12 rounded-lg ${card.color} animate-pulse`} />
@@ -37,7 +37,7 @@ export default function DashboardLoading() {
             <div>
               <div className="w-40 h-5 rounded bg-slate-100 animate-pulse" />
               <div className="flex items-center gap-5 mt-3">
-                {["bg-primary", "bg-[#a855f7]", "bg-[#84cc16]"].map((c, i) => (
+                {["bg-[#F95F07]", "bg-[#a855f7]", "bg-[#84cc16]"].map((c, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <div className={`w-3 h-3 rounded-full ${c} opacity-30 animate-pulse`} />
                     <div className="w-16 h-3 rounded bg-slate-100 animate-pulse" />
@@ -70,7 +70,7 @@ export default function DashboardLoading() {
           <div className="flex-1 bg-white rounded-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.03)] border border-slate-100/90 flex flex-col gap-4">
             <div className="w-32 h-4 rounded bg-slate-100 animate-pulse" />
             <div className="flex items-center gap-4">
-              <div className="w-13 h-13 rounded-full bg-primary/10 animate-pulse shrink-0" />
+              <div className="w-13 h-13 rounded-full bg-[#F95F07]/10 animate-pulse shrink-0" />
               <div className="space-y-2">
                 <div className="w-28 h-6 rounded bg-slate-100 animate-pulse" />
                 <div className="w-40 h-3 rounded bg-slate-50 animate-pulse" />
@@ -82,13 +82,13 @@ export default function DashboardLoading() {
           <div className="flex-1 bg-white rounded-xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.03)] border border-slate-100/90 flex flex-col gap-4">
             <div className="w-28 h-4 rounded bg-slate-100 animate-pulse" />
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-primary/10 animate-pulse shrink-0" />
+              <div className="w-12 h-12 rounded-full bg-[#F95F07]/10 animate-pulse shrink-0" />
               <div className="w-full space-y-1.5">
                 <div className="w-full h-3 rounded bg-slate-100 animate-pulse" />
                 <div className="w-3/4 h-3 rounded bg-slate-50 animate-pulse" />
               </div>
             </div>
-            <div className="w-full h-10 rounded-lg bg-primary/5 animate-pulse mt-1" />
+            <div className="w-full h-10 rounded-lg bg-[#F95F07]/8 animate-pulse mt-1" />
           </div>
         </div>
       </div>

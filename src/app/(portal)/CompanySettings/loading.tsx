@@ -23,9 +23,9 @@ export default function CompanySettingsLoading() {
       <div className="flex-1 w-full flex flex-col">
         <div className="space-y-5 flex-1 flex flex-col">
           {/* Card 1: Organization Details (2-col + full-width textarea) */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 space-y-6">
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 sm:p-6 space-y-6">
             <div className="flex items-center gap-2.5 pb-4 border-b border-gray-100">
-              <div className="w-5 h-5 rounded bg-slate-100 animate-pulse shrink-0" />
+              <div className="w-8 h-8 rounded-lg bg-[#F95F07]/10 animate-pulse shrink-0" />
               <div className="w-40 h-4 rounded bg-slate-100 animate-pulse" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -43,8 +43,8 @@ export default function CompanySettingsLoading() {
           </div>
 
           {/* Action Bar — right-aligned single save button */}
-          <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 flex justify-end items-center gap-4 mt-auto">
-            <div className="w-full sm:w-36 h-10 rounded bg-primary/20 animate-pulse" />
+          <div className="bg-white rounded-xl border border-slate-100/90 shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-5 flex justify-end items-center gap-4 mt-auto">
+            <div className="w-full sm:w-36 h-10 rounded bg-[#F95F07]/20 animate-pulse" />
           </div>
         </div>
       </div>

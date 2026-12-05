@@ -54,7 +54,7 @@ export async function createInvoice(payload: InvoicePayload): Promise<InvoiceAct
       _type: "addInvoice" as const,
       invoiceHeading: payload.invoiceHeading,
       invoiceNumber: payload.invoiceNumber,
-      currency: payload.currency || "AED",
+      currency: payload.currency || "PKR",
       issueDate: payload.issueDate,
       validTill: payload.validTill,
       client: buildClient(payload.client),
@@ -79,7 +79,7 @@ export async function updateInvoice(id: string, payload: InvoicePayload): Promis
     const doc = {
       invoiceHeading: payload.invoiceHeading,
       invoiceNumber: payload.invoiceNumber,
-      currency: payload.currency || "AED",
+      currency: payload.currency || "PKR",
       issueDate: payload.issueDate,
       validTill: payload.validTill,
       client: buildClient(payload.client),
