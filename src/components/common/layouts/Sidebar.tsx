@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { HomeIcon, EditIcon, UsersIcon, FileTextIcon } from "@/components/common/ui/icons";
+import { HomeIcon, EditIcon, UsersIcon, FileTextIcon, PlugIcon } from "@/components/common/ui/icons";
 
 import SidebarItem from "./sections/SidebarItem";
 import SidebarDropdown from "./sections/SidebarDropdown";
@@ -93,6 +93,10 @@ function Sidebar({ isOpen }: SidebarProps) {
               { label: "Terms & Conditions", href: "/TermsConditions" },
             ]}
           />
+          <div className="pt-2 mt-1 border-t border-gray-100 flex flex-col gap-1">
+            <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-gray-400">AI Plugin</p>
+            <SidebarItem label="Connectors" icon={PlugIcon} href="/Connectors" isActive={pathname === "/Connectors"} />
+          </div>
         </div>
       </div>
     </nav>

@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
 
 // <======< PdfLogo Component >======>
 export default function PdfLogo() {
-  const logoSrc = isBrowser ? `${window.location.origin}/logo.svg` : "public/logo.svg";
+  const logoSrc = isBrowser ? `${window.location.origin}/logo.svg` : "public/logo.png";
 
   return (
     <View style={styles.container}>
