@@ -2,8 +2,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-// Only allow public access to /
-const publicRoutes = ["/"];
+// Only allow public access to / and OAuth consent page
+const publicRoutes = ["/", "/oauth/authorize"];
 
 export function proxy(request: NextRequest) {
   const session = request.cookies.get("session")?.value;

@@ -7,6 +7,7 @@ export * from "./slip";
 export * from "./client";
 export * from "./terms";
 export * from "./settings";
+export * from "./plugin";
 export * from "./clientTypes";
 export * from "./settingsTypes";
 export * from "./slipTypes";
