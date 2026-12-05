@@ -93,10 +93,29 @@ function buildIsoDate(daysOffset = 0): string {
   return date.toISOString().split("T")[0];
 }
 
+function cleanPlainText(value?: string): string {
+  if (!value) return "";
+  return value
+    .replace(/\r\n?/g, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/[-_]{3,}/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function sanitizeConditionsHtml(html?: string): string {
+  if (!html) return "";
+  return html
+    .replace(/<hr\s*\/?>/gi, "")
+    .replace(/[-_]{5,}/g, "")
+    .trim();
+}
+
 function formatTermsHtml(terms: Term[]): string {
   return terms
-    .map((term) => `<h3>${term.title}</h3>${term.content}`)
-    .join("<hr />");
+    .map((term) => `<h3>${cleanPlainText(term.title)}</h3>${sanitizeConditionsHtml(term.content)}`)
+    .join("");
 }
 
 function calculateDocumentTotals(
@@ -107,10 +126,11 @@ function calculateDocumentTotals(
   const builtItems = items.map((item) => {
     const rate = Number(item.itemRate) || 0;
     const qty = Number(item.itemQty) || 1;
+    const cleanedDesc = cleanPlainText(item.itemDescription);
     return {
       _key: uuidv4(),
-      itemName: item.itemName,
-      ...(item.itemDescription ? { itemDescription: item.itemDescription } : {}),
+      itemName: cleanPlainText(item.itemName) || "Service Item",
+      ...(cleanedDesc ? { itemDescription: cleanedDesc } : {}),
       itemRate: rate,
       itemQty: qty,
       itemAmount: Number((rate * qty).toFixed(2)),
@@ -277,7 +297,11 @@ export async function createQuotationViaPlugin(input: CreatePluginQuotationInput
   const issueDate = input.issueDate || buildIsoDate(0);
   const validTill = input.validTill || buildIsoDate(input.validDays ?? 15);
   const includeTerms = input.includeDefaultTerms !== false;
-  const conditions = input.customConditionsHtml ?? (includeTerms ? formatTermsHtml(terms) : "");
+  const conditions = input.customConditionsHtml
+    ? sanitizeConditionsHtml(input.customConditionsHtml)
+    : includeTerms
+      ? formatTermsHtml(terms)
+      : "";
 
   const payload: QuotationPayload = {
     quotationHeading: input.quotationHeading?.trim() || `Quotation for ${client.name}`,
@@ -447,7 +471,11 @@ export async function createInvoiceViaPlugin(input: CreatePluginInvoiceInput, or
   const issueDate = input.issueDate || buildIsoDate(0);
   const validTill = input.validTill || buildIsoDate(input.validDays ?? 15);
   const includeTerms = input.includeDefaultTerms !== false;
-  const conditions = input.customConditionsHtml ?? (includeTerms ? formatTermsHtml(terms) : "");
+  const conditions = input.customConditionsHtml
+    ? sanitizeConditionsHtml(input.customConditionsHtml)
+    : includeTerms
+      ? formatTermsHtml(terms)
+      : "";
 
   const payload: InvoicePayload = {
     invoiceHeading: input.invoiceHeading?.trim() || `Invoice for ${client.name}`,

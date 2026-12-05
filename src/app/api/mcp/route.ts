@@ -1,5 +1,5 @@
 import { createMcpHandler, getPublicOrigin, withMcpAuth } from "mcp-handler";
-import { registerQuotlyMcpTools } from "@/lib/plugin/mcp-server";
+import { QUOTLY_MCP_INSTRUCTIONS, registerQuotlyMcpTools } from "@/lib/plugin/mcp-server";
 import { verifyConnectorBearerToken } from "@/lib/plugin/plugin-auth-service";
 
 export const runtime = "nodejs";
@@ -39,6 +39,7 @@ const authenticatedMcpHandler = withMcpAuth(
           name: "Quotly AI Connector",
           version: "1.0.0",
         },
+        instructions: QUOTLY_MCP_INSTRUCTIONS,
         capabilities: {
           tools: {},
         },

@@ -19,9 +19,28 @@ export interface QuotlyMcpContext {
   platform: string;
 }
 
+export const QUOTLY_MCP_INSTRUCTIONS = `You are connected to Quotly, an AI-based Invoice, Quotation, Payment Slip, and Client Management system.
+
+Follow these strict rules on every request:
+1. Context first: When creating a quotation or invoice, call get_company_context (to inspect defaultCurrency PKR/AED, defaultVatTax, and saved terms) and list_clients (to match an existing client) unless the user already supplied complete details.
+2. Clean, concise items:
+   - itemName: Short 2-6 word service/product title (e.g. "E-Commerce Website Development").
+   - itemDescription: Clean single sentence or comma-separated scope (10-25 words max, plain text only). NEVER put markdown dashes (---), hashtags (#), HTML tags, or multi-line ASCII separators in itemName or itemDescription.
+3. Terms & Conditions:
+   - Leave customConditionsHtml omitted (undefined) by default so Quotly automatically attaches the organization's formatted Sanity Terms & Conditions.
+   - Only pass customConditionsHtml when the user explicitly requests custom terms, and use simple clean tags like <h3>Title</h3><p>Sentence.</p> without <hr> tags or dashed lines.
+4. Always provide the PDF link:
+   - After creating or finding a document, present a crisp summary (Document Number, Client, Subtotal, VAT, Grand Total + Currency) and include a clickable Markdown download link using the exact pdfDownloadUrl returned by the tool.`;
+
 const LineItemSchema = z.object({
-  itemName: z.string().min(1).describe("Item or service title"),
-  itemDescription: z.string().optional().describe("Optional item description or scope"),
+  itemName: z
+    .string()
+    .min(1)
+    .describe("Short 2-6 word item or service title (plain text, no markdown symbols)"),
+  itemDescription: z
+    .string()
+    .optional()
+    .describe("Concise plain-text scope sentence (max ~25 words, no HTML, no dashes ---, no line breaks)"),
   itemRate: z.number().nonnegative().describe("Unit price"),
   itemQty: z.number().positive().describe("Quantity"),
 });
@@ -116,7 +135,10 @@ export function registerQuotlyMcpTools(server: McpServer, context: QuotlyMcpCont
         items: z.array(LineItemSchema).min(1).describe("Quotation line items"),
         vatPercentage: z.number().min(0).max(100).optional().describe("VAT % (defaults to Company Settings default VAT)"),
         taxPercentage: z.number().min(0).max(100).optional().describe("Additional tax % if applicable"),
-        customConditionsHtml: z.string().optional().describe("Custom HTML terms; leave omitted to attach default Terms & Conditions"),
+        customConditionsHtml: z
+          .string()
+          .optional()
+          .describe("Leave omitted to auto-attach Quotly's saved Terms & Conditions. Only pass clean <h3>/<p> HTML if overriding terms; never include <hr> or dashed lines."),
         includeDefaultTerms: z.boolean().optional().describe("Attach configured Terms & Conditions (default true)"),
       }),
     },
@@ -190,7 +212,10 @@ export function registerQuotlyMcpTools(server: McpServer, context: QuotlyMcpCont
         items: z.array(LineItemSchema).min(1).describe("Invoice line items"),
         vatPercentage: z.number().min(0).max(100).optional().describe("VAT %"),
         taxPercentage: z.number().min(0).max(100).optional().describe("Additional tax %"),
-        customConditionsHtml: z.string().optional().describe("Optional custom HTML terms"),
+        customConditionsHtml: z
+          .string()
+          .optional()
+          .describe("Leave omitted to auto-attach Quotly's saved Terms & Conditions. Only pass clean <h3>/<p> HTML if overriding terms; never include <hr> or dashed lines."),
         includeDefaultTerms: z.boolean().optional().describe("Attach configured Terms & Conditions (default true)"),
       }),
     },

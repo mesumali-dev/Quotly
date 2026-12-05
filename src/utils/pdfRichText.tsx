@@ -18,7 +18,7 @@ const BASE: InlineStyle = {
 const HEADING: InlineStyle = {
   fontFamily: "Helvetica-Bold",
   fontSize: 10.5,
-  color: "#1c1c1c",
+  color: "#050403",
 };
 
 const decodeEntities = (s: string): string =>
@@ -149,7 +149,7 @@ export const renderRichText = (html: string): React.ReactNode[] => {
 
     if (currentHref) {
       result.push(
-        <Link key={k()} src={currentHref} style={{ ...style, color: "#b3802b" }}>
+        <Link key={k()} src={currentHref} style={{ ...style, color: "#F95F07" }}>
           {text}
         </Link>,
       );
@@ -213,19 +213,9 @@ export const renderRichText = (html: string): React.ReactNode[] => {
         continue;
       }
       if (name === "hr") {
-        result.push(
-          <Text
-            key={k()}
-            style={{
-              fontFamily: "Helvetica",
-              fontSize: 9,
-              color: "#888888",
-              letterSpacing: -0.5,
-            }}>
-            {"-".repeat(210)}
-          </Text>,
-        );
         newline();
+        result.push(<Text key={k()}>{"\n"}</Text>);
+        lastWasNewline = true;
         continue;
       }
 
